@@ -452,6 +452,30 @@
       .hero-orbit,.motion-ring-one,.motion-ring-two,.motion-core,.motion-streak { animation:none !important; }
     }
 
+
+    /* Full-page ambient blurred gradient spots */
+    body {
+      background-color: #08080d;
+      background-image:
+        radial-gradient(ellipse 32% 15% at 12% 7%, rgba(126,82,232,.23) 0%, rgba(126,82,232,.11) 38%, transparent 76%),
+        radial-gradient(ellipse 27% 13% at 83% 13%, rgba(72,91,207,.2) 0%, rgba(72,91,207,.09) 42%, transparent 78%),
+        radial-gradient(ellipse 35% 16% at 54% 27%, rgba(146,75,220,.16) 0%, rgba(146,75,220,.07) 44%, transparent 78%),
+        radial-gradient(ellipse 25% 12% at 8% 43%, rgba(65,124,208,.17) 0%, rgba(65,124,208,.07) 43%, transparent 78%),
+        radial-gradient(ellipse 34% 16% at 91% 51%, rgba(128,74,218,.18) 0%, rgba(128,74,218,.07) 45%, transparent 78%),
+        radial-gradient(ellipse 29% 13% at 42% 64%, rgba(65,146,204,.14) 0%, rgba(65,146,204,.06) 44%, transparent 78%),
+        radial-gradient(ellipse 33% 15% at 15% 79%, rgba(135,77,218,.19) 0%, rgba(135,77,218,.07) 44%, transparent 78%),
+        radial-gradient(ellipse 30% 14% at 82% 91%, rgba(67,99,205,.17) 0%, rgba(67,99,205,.07) 43%, transparent 78%),
+        radial-gradient(ellipse 24% 12% at 52% 98%, rgba(145,78,215,.13) 0%, transparent 78%);
+      background-repeat: no-repeat;
+      background-size: 100% 100%;
+    }
+    /* Remove the previous hero-only wave treatment; the gradient field now spans the page. */
+    .hero::before,
+    .hero::after {
+      content: none;
+      animation: none;
+    }
+
   </style>
 </head>
 <body>
