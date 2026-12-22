@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#08080d" />
+  <meta name="description" content="Shantanu Bhawar — Graphic Designer creating thoughtful visual experiences and digital creatives." />
+  <title>Shantanu Bhawar — Graphic Designer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #08080d;
+      --surface: #101018;
+      --surface-2: #14141e;
+      --text: #f4f2fa;
+      --muted: #a09eae;
+      --line: rgba(255,255,255,.09);
+      --purple: #9565ff;
+      --blue: #4d8dff;
+      --gradient: linear-gradient(115deg, #a36bff 0%, #6478ff 52%, #45b5e9 100%);
+      --max: 1160px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; line-height: 1.6; overflow-x: hidden; }
+    body::selection { background: rgba(143,104,255,.45); color: white; }
+    a { color: inherit; text-decoration: none; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    .container { width: min(var(--max), calc(100% - 48px)); margin: 0 auto; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 10px; color: #b7a2ff; font-size: 11px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
+    .eyebrow::before { content: ''; width: 22px; height: 1px; background: var(--gradient); }
+    .section { padding: 118px 0; position: relative; }
+    .section-heading { max-width: 650px; margin-bottom: 46px; }
+    .section-heading h2 { font: 700 clamp(34px, 5vw, 54px)/1.08 'Manrope', sans-serif; letter-spacing: -.055em; margin: 18px 0 15px; }
+    .section-heading p { color: var(--muted); max-width: 550px; margin: 0; font-size: 15px; }
+    .gradient-text { background: var(--gradient); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+    /* Navigation */
+    .site-header { position: fixed; z-index: 50; inset: 0 0 auto; border-bottom: 1px solid transparent; transition: background .3s, border-color .3s, backdrop-filter .3s; }
+    .site-header.scrolled { background: rgba(8,8,13,.82); border-color: var(--line); backdrop-filter: blur(18px); }
+    .nav { height: 78px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; font: 800 15px 'Manrope', sans-serif; letter-spacing: -.04em; }
+    .brand-mark { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 11px; background: linear-gradient(135deg, rgba(163,107,255,.22), rgba(69,181,233,.15)); border: 1px solid rgba(163,107,255,.35); color: #d8c9ff; font-size: 12px; }
+    .nav-links { display: flex; align-items: center; gap: 32px; list-style: none; margin: 0; padding: 0; }
+    .nav-links a { color: #b9b7c5; font-size: 12px; font-weight: 600; transition: color .2s; }
+    .nav-links a:hover, .nav-links a.active { color: white; }
+    .nav-links .nav-contact { color: white; padding: 10px 17px; border: 1px solid rgba(255,255,255,.2); border-radius: 999px; }
+    .menu-toggle { display: none; width: 42px; height: 42px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: white; font-size: 20px; cursor: pointer; }
+
+    /* Hero */
+    .hero { min-height: 790px; height: min(900px, 100svh); display: flex; align-items: center; position: relative; isolation: isolate; overflow: hidden; padding: 120px 0 80px; }
+    .hero::before { content: ''; position: absolute; z-index: -2; width: 760px; height: 620px; right: -90px; top: 0; background: radial-gradient(ellipse at 38% 42%, rgba(117,72,255,.27), transparent 57%), radial-gradient(ellipse at 76% 60%, rgba(38,128,230,.18), transparent 54%); filter: blur(22px); pointer-events: none; }
+    .hero::after { content: ''; position: absolute; z-index: -1; inset: 0; opacity: .15; pointer-events: none; background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px); background-size: 72px 72px; mask-image: linear-gradient(to bottom, black, transparent 88%); }
+    .hero-content { max-width: 850px; position: relative; }
+    .availability { display: inline-flex; align-items: center; gap: 9px; padding: 8px 13px; border: 1px solid rgba(255,255,255,.12); border-radius: 999px; background: rgba(255,255,255,.035); color: #c7c4d1; font-size: 11px; margin-bottom: 30px; }
+    .availability-dot { width: 7px; height: 7px; background: #76d9a0; border-radius: 50%; box-shadow: 0 0 12px rgba(118,217,160,.7); }
+    .hero h1 { font: 800 clamp(54px, 8.8vw, 106px)/.99 'Manrope', sans-serif; letter-spacing: -.075em; margin: 0; max-width: 900px; }
+    .hero h1 .name-line { display: block; }
+    .hero-role { margin: 27px 0 13px; font: 600 clamp(17px, 2vw, 22px) 'Manrope', sans-serif; color: #d6d2e2; letter-spacing: -.025em; }
+    .hero-copy { max-width: 570px; color: var(--muted); font-size: 15px; line-height: 1.85; margin: 0; }
+    .hero-actions { display: flex; align-items: center; gap: 13px; margin-top: 34px; }
+    .btn { display: inline-flex; justify-content: center; align-items: center; gap: 10px; min-height: 49px; padding: 0 21px; border-radius: 10px; font-size: 12px; font-weight: 700; transition: transform .25s, box-shadow .25s, border-color .25s, background .25s; }
+    .btn:hover { transform: translateY(-3px); }
+    .btn-primary { color: #fff; background: var(--gradient); box-shadow: 0 8px 30px rgba(111,91,255,.2); }
+    .btn-primary:hover { box-shadow: 0 12px 38px rgba(111,91,255,.34); }
+    .btn-secondary { border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.035); color: #eeecf5; }
+    .btn-secondary:hover { border-color: rgba(163,107,255,.6); background: rgba(163,107,255,.08); }
+    .hero-meta { display: flex; gap: 38px; margin-top: 75px; padding-top: 23px; border-top: 1px solid var(--line); max-width: 570px; }
+    .hero-meta strong { display: block; font: 700 20px 'Manrope', sans-serif; letter-spacing: -.04em; }
+    .hero-meta span { color: var(--muted); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; }
+    .hero-orbit { position: absolute; width: 450px; height: 450px; right: -15px; top: 50%; transform: translateY(-42%); border: 1px solid rgba(174,146,255,.12); border-radius: 50%; opacity: .7; pointer-events: none; }
+    .hero-orbit::before, .hero-orbit::after { content: ''; position: absolute; border: 1px solid rgba(174,146,255,.1); border-radius: 50%; inset: 45px; }
+    .hero-orbit::after { inset: 100px; background: radial-gradient(circle, rgba(109,91,255,.11), transparent 68%); }
+    .orbit-glow { position: absolute; width: 10px; height: 10px; border-radius: 50%; top: 68px; right: 80px; background: #a77aff; box-shadow: 0 0 24px 7px rgba(167,122,255,.4); }
+
+    /* About */
+    .about-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 90px; align-items: center; }
+    .about-visual { min-height: 390px; border-radius: 22px; border: 1px solid var(--line); background: radial-gradient(ellipse at 25% 25%, rgba(143,95,255,.27), transparent 45%), radial-gradient(ellipse at 78% 78%, rgba(56,140,230,.22), transparent 45%), linear-gradient(145deg, #151321, #0d0d14 70%); position: relative; overflow: hidden; display: grid; place-items: center; }
+    .about-visual::before { content: ''; position: absolute; inset: 18px; border: 1px solid rgba(255,255,255,.08); border-radius: 15px; }
+    .monogram { font: 800 clamp(100px, 16vw, 180px)/1 'Manrope', sans-serif; letter-spacing: -.12em; background: linear-gradient(140deg, rgba(255,255,255,.9), rgba(163,107,255,.6) 55%, rgba(69,181,233,.55)); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 15px 45px rgba(126,89,255,.2)); }
+    .visual-caption { position: absolute; bottom: 34px; left: 36px; color: #c5c0d3; font-size: 10px; letter-spacing: .16em; text-transform: uppercase; }
+    .about-copy h2 { font: 700 clamp(34px, 4vw, 48px)/1.12 'Manrope', sans-serif; letter-spacing: -.055em; margin: 18px 0 22px; }
+    .about-copy p { color: var(--muted); font-size: 14px; line-height: 1.95; margin: 0 0 16px; }
+    .about-tags { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 27px; }
+    .tag { border: 1px solid var(--line); background: rgba(255,255,255,.025); color: #c8c5d2; border-radius: 7px; padding: 8px 11px; font-size: 10px; }
+
+    /* Experience */
+    .experience-section { background: linear-gradient(180deg, transparent, rgba(19,17,31,.55), transparent); }
+    .experience-card { border: 1px solid rgba(255,255,255,.1); background: linear-gradient(125deg, rgba(22,20,34,.94), rgba(13,14,22,.94)); border-radius: 20px; padding: 38px; position: relative; overflow: hidden; }
+    .experience-card::before { content: ''; position: absolute; width: 360px; height: 260px; right: -90px; top: -150px; background: rgba(124,91,255,.17); filter: blur(80px); }
+    .experience-top { display: flex; justify-content: space-between; gap: 20px; align-items: flex-start; position: relative; }
+    .experience-top h3 { font: 700 23px 'Manrope', sans-serif; margin: 0 0 7px; letter-spacing: -.04em; }
+    .experience-top p { color: var(--muted); margin: 0; font-size: 12px; }
+    .experience-badge { border: 1px solid rgba(163,107,255,.35); background: rgba(143,95,255,.1); color: #cbbaff; border-radius: 999px; padding: 8px 13px; white-space: nowrap; font-size: 11px; font-weight: 700; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 13px; overflow: hidden; margin: 34px 0; position: relative; }
+    .stat { background: rgba(10,10,16,.82); padding: 24px; }
+    .stat strong { display: block; font: 800 35px 'Manrope', sans-serif; letter-spacing: -.06em; }
+    .stat span { color: var(--muted); font-size: 10px; text-transform: uppercase; letter-spacing: .1em; }
+    .responsibilities { display: grid; grid-template-columns: 1fr 1fr; gap: 15px 28px; position: relative; }
+    .responsibility { display: flex; align-items: flex-start; gap: 12px; color: #c3c0ce; font-size: 12px; }
+    .check { width: 19px; height: 19px; flex: 0 0 19px; display: grid; place-items: center; border-radius: 6px; color: #c8b5ff; background: rgba(143,95,255,.13); font-size: 11px; }
+
+    /* Work */
+    .work-head { display: flex; align-items: end; justify-content: space-between; gap: 30px; }
+    .work-head .section-heading { margin-bottom: 38px; }
+    .filter-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 30px; }
+    .filter-btn { border: 1px solid var(--line); background: transparent; color: #aaa7b6; border-radius: 999px; padding: 9px 14px; font: 600 10px 'DM Sans', sans-serif; cursor: pointer; transition: .2s; }
+    .filter-btn:hover, .filter-btn.active { color: white; border-color: rgba(155,111,255,.55); background: rgba(143,95,255,.12); }
+    .project-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+    .project-card { border: 1px solid var(--line); border-radius: 17px; background: #101018; overflow: hidden; transition: transform .3s, border-color .3s, box-shadow .3s; }
+    .project-card:hover { transform: translateY(-6px); border-color: rgba(158,119,255,.4); box-shadow: 0 18px 50px rgba(0,0,0,.25); }
+    .project-card[hidden] { display: none; }
+    .project-art { aspect-ratio: 16 / 10; position: relative; overflow: hidden; display: grid; place-items: center; background: #171522; }
+    .project-art::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 20% 20%, var(--art-a, rgba(157,103,255,.5)), transparent 48%), radial-gradient(ellipse at 80% 85%, var(--art-b, rgba(53,144,235,.36)), transparent 50%); transition: transform .6s; }
+    .project-card:hover .project-art::before { transform: scale(1.12); }
+    .project-art::after { content: ''; position: absolute; inset: 12px; border: 1px solid rgba(255,255,255,.13); border-radius: 10px; }
+    .art-placeholder { z-index: 1; text-align: center; color: rgba(255,255,255,.82); }
+    .art-placeholder strong { display: block; font: 800 clamp(27px, 4vw, 48px)/1 'Manrope', sans-serif; letter-spacing: -.07em; }
+    .art-placeholder span { display: block; margin-top: 10px; font-size: 9px; letter-spacing: .2em; text-transform: uppercase; color: rgba(255,255,255,.65); }
+    .project-info { padding: 21px 22px 23px; }
+    .project-category { color: #b99cff; font-size: 9px; text-transform: uppercase; letter-spacing: .14em; font-weight: 700; }
+    .project-info h3 { font: 700 17px 'Manrope', sans-serif; letter-spacing: -.03em; margin: 7px 0 6px; }
+    .project-info p { color: var(--muted); font-size: 11px; line-height: 1.7; margin: 0; }
+    .placeholder-note { margin-top: 24px; color: #777483; font-size: 10px; }
+
+    /* Skills */
+    .skills-section { background: linear-gradient(180deg, transparent, rgba(18,18,28,.72), transparent); }
+    .skills-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .skill { min-height: 105px; border: 1px solid var(--line); background: rgba(255,255,255,.025); border-radius: 13px; display: flex; align-items: center; gap: 13px; padding: 17px; transition: border-color .25s, background .25s, transform .25s; }
+    .skill:hover { border-color: rgba(155,111,255,.4); background: rgba(143,95,255,.06); transform: translateY(-3px); }
+    .skill-icon { width: 37px; height: 37px; display: grid; place-items: center; border-radius: 10px; background: linear-gradient(135deg, rgba(163,107,255,.18), rgba(69,181,233,.12)); color: #d0bdff; font: 700 12px 'Manrope', sans-serif; flex: 0 0 37px; }
+    .skill span:last-child { font-size: 11px; font-weight: 600; color: #dedbe7; }
+
+    /* Contact */
+    .contact-panel { border: 1px solid rgba(255,255,255,.11); border-radius: 23px; padding: 65px; text-align: center; position: relative; overflow: hidden; background: radial-gradient(ellipse at 50% 0%, rgba(130,84,255,.2), transparent 55%), linear-gradient(135deg, #14121f, #0e1019); }
+    .contact-panel::before { content: ''; position: absolute; inset: 12px; border: 1px solid rgba(255,255,255,.06); border-radius: 15px; pointer-events: none; }
+    .contact-panel h2 { font: 800 clamp(36px, 6vw, 65px)/1.05 'Manrope', sans-serif; letter-spacing: -.07em; margin: 18px auto 16px; max-width: 750px; }
+    .contact-panel p { color: var(--muted); max-width: 500px; margin: 0 auto 28px; font-size: 13px; }
+    .contact-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 11px; margin-top: 25px; }
+    .contact-link { border: 1px solid var(--line); border-radius: 9px; padding: 10px 14px; color: #cbc7d6; font-size: 11px; transition: .2s; }
+    .contact-link:hover { color: white; border-color: rgba(163,107,255,.55); }
+    footer { padding: 27px 0; border-top: 1px solid var(--line); color: #777483; font-size: 10px; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 20px; align-items: center; }
+    .footer-inner strong { color: #c8c4d2; font-weight: 600; }
+
+    /* Reveal */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } .reveal { opacity: 1; transform: none; } }
+    @media (max-width: 900px) {
+      .hero-orbit { right: -220px; opacity: .42; }
+      .about-grid { gap: 45px; }
+      .skills-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 680px) {
+      .container { width: min(100% - 36px, var(--max)); }
+      .section { padding: 82px 0; }
+      .nav { height: 68px; }
+      .menu-toggle { display: block; }
+      .nav-links { display: none; position: absolute; top: 68px; left: 18px; right: 18px; padding: 15px; border: 1px solid var(--line); border-radius: 14px; background: rgba(13,13,21,.97); backdrop-filter: blur(16px); flex-direction: column; align-items: stretch; gap: 0; }
+      .nav-links.open { display: flex; }
+      .nav-links a { display: block; padding: 12px 10px; }
+      .nav-links .nav-contact { border: 0; padding: 12px 10px; }
+      .hero { min-height: 740px; height: auto; padding: 145px 0 65px; }
+      .hero h1 { font-size: clamp(52px, 13vw, 78px); }
+      .hero-copy { font-size: 13px; }
+      .hero-meta { gap: 25px; margin-top: 55px; }
+      .hero-orbit { width: 330px; height: 330px; top: 30%; right: -230px; }
+      .about-grid { grid-template-columns: 1fr; gap: 35px; }
+      .about-visual { min-height: 280px; }
+      .about-copy h2 { margin-top: 14px; }
+      .experience-card { padding: 24px 19px; }
+      .experience-top { flex-direction: column; }
+      .stats { grid-template-columns: 1fr 1fr; }
+      .stat { padding: 18px; }
+      .stat strong { font-size: 29px; }
+      .responsibilities { grid-template-columns: 1fr; }
+      .project-grid { grid-template-columns: 1fr; gap: 15px; }
+      .project-art { aspect-ratio: 16 / 9; }
+      .skills-grid { gap: 9px; }
+      .skill { min-height: 84px; padding: 12px; gap: 9px; }
+      .skill-icon { width: 32px; height: 32px; flex-basis: 32px; }
+      .skill span:last-child { font-size: 10px; }
+      .contact-panel { padding: 48px 20px; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="Shantanu Bhawar home"><span class="brand-mark">SB.</span><span>SHANTANU BHAWAR</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li><li><a href="#about">About</a></li><li><a href="#experience">Experience</a></li><li><a href="#work">Work</a></li><li><a class="nav-contact" href="#contact">Contact ↗</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-orbit"><span class="orbit-glow"></span></div>
+      <div class="container">
+        <div class="hero-content reveal">
+          <div class="availability"><span class="availability-dot"></span> Graphic designer · Open to opportunities</div>
+          <h1><span class="name-line">Shantanu</span><span class="name-line gradient-text">Bhawar.</span></h1>
+          <div class="hero-role">Graphic Designer <span class="gradient-text">& Visual Creative</span></div>
+          <p class="hero-copy">I create clear, engaging visual content for brands and digital platforms — combining thoughtful design, strong communication and an eye for detail.</p>
+          <div class="hero-actions"><a class="btn btn-primary" href="#work">View My Work <span>↗</span></a><a class="btn btn-secondary" href="#contact">Contact Me <span>↗</span></a></div>
+          <div class="hero-meta"><div><strong>01<span class="gradient-text">+</span></strong><span>Year of experience</span></div><div><strong>200<span class="gradient-text">+</span></strong><span>Social creatives</span></div><div><strong>10<span class="gradient-text">+</span></strong><span>Client meetings</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container about-grid">
+        <div class="about-visual reveal" aria-label="SB monogram graphic"><div class="monogram">SB</div><div class="visual-caption">Design · Detail · Communication</div></div>
+        <div class="about-copy reveal">
+          <span class="eyebrow">A little about me</span>
+          <h2>Design that makes a <span class="gradient-text">clear impression.</span></h2>
+          <p>I'm Shantanu Bhawar, a graphic designer with one year of professional experience creating visual content for digital platforms. I enjoy turning ideas and briefs into clean, engaging designs that communicate their message effectively.</p>
+          <p>My experience includes producing social media creatives, discussing requirements directly with clients and working alongside social media management teams. I value clear communication, consistency and thoughtful execution in every project.</p>
+          <div class="about-tags"><span class="tag">Social media creatives</span><span class="tag">Visual communication</span><span class="tag">Client coordination</span><span class="tag">Creative teamwork</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section experience-section" id="experience">
+      <div class="container">
+        <div class="section-heading reveal"><span class="eyebrow">Professional background</span><h2>Experience built through <span class="gradient-text">real work.</span></h2><p>Hands-on design experience, client interaction and collaboration in a working creative environment.</p></div>
+        <article class="experience-card reveal">
+          <div class="experience-top"><div><h3>Graphic Designer</h3><p>Professional experience · Creative and social media design</p></div><span class="experience-badge">1 Year Experience</span></div>
+          <div class="stats">
+            <div class="stat"><strong class="gradient-text">200–300<span>+</span></strong><span>Social media posts created</span></div>
+            <div class="stat"><strong class="gradient-text">10–15</strong><span>Client meetings handled</span></div>
+            <div class="stat"><strong class="gradient-text">01</strong><span>Year professional experience</span></div>
+          </div>
+          <div class="responsibilities">
+            <div class="responsibility"><span class="check">✓</span><span>Designed social media posts and promotional creatives for clients.</span></div>
+            <div class="responsibility"><span class="check">✓</span><span>Communicated directly with clients and discussed design requirements.</span></div>
+            <div class="responsibility"><span class="check">✓</span><span>Participated in client meetings to understand briefs and feedback.</span></div>
+            <div class="responsibility"><span class="check">✓</span><span>Collaborated with social media management teams to deliver content.</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="work">
+      <div class="container">
+        <div class="work-head"><div class="section-heading reveal"><span class="eyebrow">Selected work</span><h2>A space for <span class="gradient-text">good ideas.</span></h2><p>A selection of design categories and project slots. Replace these placeholders with your actual work when ready.</p></div></div>
+        <div class="filter-row reveal" role="group" aria-label="Filter projects">
+          <button class="filter-btn active" data-filter="all">All work</button><button class="filter-btn" data-filter="social">Social media</button><button class="filter-btn" data-filter="branding">Branding</button><button class="filter-btn" data-filter="promo">Promotional</button><button class="filter-btn" data-filter="digital">Digital creatives</button>
+        </div>
+        <div class="project-grid">
+          <article class="project-card reveal" data-category="social"><div class="project-art" style="--art-a:rgba(154,91,255,.58);--art-b:rgba(55,120,232,.42)"><div class="art-placeholder"><strong>01 / SOCIAL</strong><span>Replace with project image</span></div></div><div class="project-info"><span class="project-category">Social Media Design</span><h3>Social Content Series</h3><p>Placeholder for a social media design project. Add your actual visual and project details here.</p></div></article>
+          <article class="project-card reveal" data-category="branding"><div class="project-art" style="--art-a:rgba(83,108,255,.55);--art-b:rgba(152,85,224,.42)"><div class="art-placeholder"><strong>02 / BRAND</strong><span>Replace with project image</span></div></div><div class="project-info"><span class="project-category">Branding</span><h3>Brand Identity Concept</h3><p>Placeholder for a branding project. Replace this card with genuine identity work when available.</p></div></article>
+          <article class="project-card reveal" data-category="promo"><div class="project-art" style="--art-a:rgba(174,82,211,.5);--art-b:rgba(50,146,224,.45)"><div class="art-placeholder"><strong>03 / PROMO</strong><span>Replace with project image</span></div></div><div class="project-info"><span class="project-category">Promotional Design</span><h3>Campaign Creative</h3><p>Placeholder for a promotional design project. Add the brief, objective and final artwork.</p></div></article>
+          <article class="project-card reveal" data-category="digital"><div class="project-art" style="--art-a:rgba(100,80,220,.58);--art-b:rgba(45,161,205,.38)"><div class="art-placeholder"><strong>04 / DIGITAL</strong><span>Replace with project image</span></div></div><div class="project-info"><span class="project-category">Digital Creatives</span><h3>Digital Visual Concepts</h3><p>Placeholder for digital creative work. Replace with an original design from your portfolio.</p></div></article>
+        </div>
+        <p class="placeholder-note">Note: These are layout placeholders, not claims of completed client projects.</p>
+      </div>
+    </section>
+
+    <section class="section skills-section" id="skills">
+      <div class="container">
+        <div class="section-heading reveal"><span class="eyebrow">What I bring</span><h2>Tools, skills & <span class="gradient-text">collaboration.</span></h2><p>A practical mix of design tools and people skills developed through professional work.</p></div>
+        <div class="skills-grid">
+          <div class="skill reveal"><span class="skill-icon">Ps</span><span>Adobe Photoshop</span></div>
+          <div class="skill reveal"><span class="skill-icon">Ca</span><span>Canva</span></div>
+          <div class="skill reveal"><span class="skill-icon">CD</span><span>CorelDRAW</span></div>
+          <div class="skill reveal"><span class="skill-icon">Fi</span><span>Filmora</span></div>
+          <div class="skill reveal"><span class="skill-icon">✳</span><span>Social Media Design</span></div>
+          <div class="skill reveal"><span class="skill-icon">◈</span><span>Visual Communication</span></div>
+          <div class="skill reveal"><span class="skill-icon">↗</span><span>Client Communication</span></div>
+          <div class="skill reveal"><span class="skill-icon">◎</span><span>Team Collaboration</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-panel reveal">
+          <span class="eyebrow">Let's connect</span>
+          <h2>Have a project or opportunity in <span class="gradient-text">mind?</span></h2>
+          <p>I'm open to connecting with teams, agencies and clients looking for thoughtful design and reliable creative support.</p>
+          <!-- Replace the placeholder email and social URLs below with your real contact details. -->
+          <a class="btn btn-primary" href="mailto:your.email@example.com">Get in touch <span>↗</span></a>
+          <div class="contact-links"><a class="contact-link" href="mailto:your.email@example.com">your.email@example.com</a><a class="contact-link" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a class="contact-link" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram ↗</a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="container footer-inner"><span>© <span id="year"></span> <strong>Shantanu Bhawar</strong>. All rights reserved.</span><a href="#home">Back to top ↑</a></div></footer>
+
+  <script>
+    // Mobile navigation
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    menuToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      menuToggle.setAttribute('aria-label', isOpen ? 'Close navigation' : 'Open navigation');
+      menuToggle.textContent = isOpen ? '×' : '☰';
+    });
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.setAttribute('aria-label', 'Open navigation');
+      menuToggle.textContent = '☰';
+    }));
+
+    // Header treatment on scroll
+    const header = document.querySelector('.site-header');
+    const updateHeader = () => header.classList.toggle('scrolled', window.scrollY > 24);
+    updateHeader();
+    window.addEventListener('scroll', updateHeader, { passive: true });
+
+    // Reveal elements when they enter the viewport
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    // Project category filters
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.project-card');
+    filterButtons.forEach(button => button.addEventListener('click', () => {
+      filterButtons.forEach(item => item.classList.remove('active'));
+      button.classList.add('active');
+      const filter = button.dataset.filter;
+      projectCards.forEach(card => {
+        card.hidden = filter !== 'all' && card.dataset.category !== filter;
+      });
+    }));
+
+    // Current year in footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
