@@ -265,6 +265,39 @@
     @media(max-width:900px) { .software-grid { grid-template-columns:repeat(2,1fr); } .core-skills { flex-wrap:wrap; } .core-skill { flex:1 1 calc(50% - 13px); } }
     @media(max-width:680px) { .collection-grid { grid-template-columns:1fr; } .collection-stack { height:210px; } .collection-cover { width:128px; height:168px; } .collection-cover.left { transform:translate(-66px,13px) rotate(-13deg); } .collection-cover.right { transform:translate(66px,13px) rotate(13deg); } .collection-card:hover .collection-cover.left { transform:translate(-77px,17px) rotate(-16deg); } .collection-card:hover .collection-cover.right { transform:translate(77px,17px) rotate(16deg); } .collection-projects { grid-template-columns:1fr; } .software-grid { gap:10px; } .software-card { min-height:150px; } .software-card img { width:47px;height:47px; } .core-skill { flex:1 1 100%; } }
 
+  
+    /* Unified purple card treatment */
+    .experience-card,
+    .project-card,
+    .skill,
+    .contact-panel,
+    .service-card,
+    .resume-panel,
+    .contact-detail,
+    .collection-card,
+    .collection-project,
+    .software-card,
+    .core-skill,
+    .contact-link {
+      border-color: rgba(163,107,255,.32);
+      background: linear-gradient(145deg, rgba(30,23,43,.82), rgba(13,13,18,.96));
+    }
+    .stat {
+      background: linear-gradient(145deg, rgba(30,23,43,.72), rgba(13,13,18,.96));
+    }
+    .skill:hover,
+    .contact-detail:hover,
+    .core-skill:hover {
+      background: linear-gradient(145deg, rgba(42,30,61,.9), rgba(17,14,25,.98));
+      border-color: rgba(169,106,255,.75);
+    }
+    .experience-card::before {
+      background: rgba(132,68,210,.22);
+    }
+    .contact-panel {
+      background: radial-gradient(ellipse at 50% 0%, rgba(130,84,255,.18), transparent 55%), linear-gradient(145deg, rgba(30,23,43,.82), rgba(13,13,18,.96));
+    }
+
   </style>
 </head>
 <body>
