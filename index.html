@@ -298,6 +298,154 @@
       background: radial-gradient(ellipse at 50% 0%, rgba(130,84,255,.18), transparent 55%), linear-gradient(145deg, rgba(30,23,43,.82), rgba(13,13,18,.96));
     }
 
+  
+    /* Motion graphic accent: animated gradient sculpture in the existing hero space */
+    .hero-orbit {
+      border-color: rgba(163,107,255,.22);
+      box-shadow: inset 0 0 75px rgba(111,79,255,.045), 0 0 70px rgba(91,105,255,.05);
+      animation: heroOrbitDrift 28s linear infinite;
+    }
+    .hero-orbit::before {
+      border-color: rgba(105,133,255,.2);
+      transform: rotate(-24deg) scaleX(.76);
+    }
+    .hero-orbit::after {
+      inset: 132px;
+      border: 1px solid rgba(94,185,239,.2);
+      background: radial-gradient(circle at 35% 30%, rgba(175,111,255,.3), rgba(82,102,255,.12) 42%, rgba(50,174,220,.08) 62%, transparent 72%);
+      box-shadow: 0 0 55px rgba(126,91,255,.12), inset 0 0 35px rgba(120,105,255,.12);
+      animation: corePulse 5.5s ease-in-out infinite alternate;
+    }
+    .motion-ring {
+      position:absolute;
+      inset: 72px 28px;
+      border: 1px solid rgba(164,132,255,.38);
+      border-radius:50%;
+      transform:rotate(-34deg) scaleY(.56);
+      box-shadow: 0 0 18px rgba(133,105,255,.08);
+    }
+    .motion-ring-one { animation: ringSweep 12s ease-in-out infinite alternate; }
+    .motion-ring-two {
+      inset: 35px 92px;
+      border-color: rgba(69,181,233,.35);
+      transform: rotate(48deg) scaleY(.62);
+      animation: ringSweepTwo 15s ease-in-out infinite alternate;
+    }
+    .motion-core {
+      position:absolute;
+      width:112px;
+      height:112px;
+      left:50%;
+      top:50%;
+      transform:translate(-50%,-50%);
+      border-radius:34% 66% 58% 42% / 42% 39% 61% 58%;
+      background:linear-gradient(135deg,rgba(176,119,255,.78),rgba(92,112,255,.62) 48%,rgba(67,190,225,.52));
+      filter:blur(1px);
+      opacity:.72;
+      box-shadow:0 0 65px rgba(133,99,255,.32), inset 0 0 25px rgba(255,255,255,.16);
+      animation: morphFloat 9s ease-in-out infinite alternate;
+    }
+    .motion-streak {
+      position:absolute;
+      width:210px;
+      height:1px;
+      left:50%;
+      top:50%;
+      transform:translate(-50%,-50%) rotate(-28deg);
+      background:linear-gradient(90deg,transparent,rgba(117,194,255,.75),rgba(190,137,255,.6),transparent);
+      filter:blur(.4px);
+      box-shadow:0 0 14px rgba(127,127,255,.5);
+      animation: streakDrift 7s ease-in-out infinite alternate;
+    }
+    @keyframes heroOrbitDrift { to { rotate: 360deg; } }
+    @keyframes corePulse { from { opacity:.55; scale:.92; } to { opacity:1; scale:1.08; } }
+    @keyframes ringSweep { from { transform:rotate(-34deg) scaleY(.56); } to { transform:rotate(28deg) scaleY(.72); } }
+    @keyframes ringSweepTwo { from { transform:rotate(48deg) scaleY(.62); } to { transform:rotate(-22deg) scaleY(.48); } }
+    @keyframes morphFloat { from { border-radius:34% 66% 58% 42% / 42% 39% 61% 58%; transform:translate(-50%,-50%) rotate(0deg) scale(.9); } to { border-radius:62% 38% 36% 64% / 53% 62% 38% 47%; transform:translate(-50%,-50%) rotate(38deg) scale(1.12); } }
+    @keyframes streakDrift { from { transform:translate(-50%,-50%) rotate(-28deg) scaleX(.72); opacity:.35; } to { transform:translate(-50%,-50%) rotate(18deg) scaleX(1.12); opacity:.9; } }
+
+    /* Consistent violet / indigo / cyan colour language across every existing card */
+    .about-visual,
+    .experience-card,
+    .stat,
+    .collection-card,
+    .collection-project,
+    .service-card,
+    .resume-panel,
+    .software-card,
+    .core-skill,
+    .contact-panel,
+    .contact-detail,
+    .tag,
+    .availability {
+      border-color: rgba(151,125,255,.3);
+      background-color: rgba(20,17,34,.88);
+    }
+    .experience-card,
+    .collection-card,
+    .collection-project,
+    .service-card,
+    .software-card,
+    .core-skill,
+    .contact-detail {
+      background-image: linear-gradient(145deg, rgba(37,27,57,.88), rgba(13,14,23,.97));
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.025);
+    }
+    .stat {
+      background-image: linear-gradient(145deg, rgba(31,26,49,.94), rgba(13,15,25,.98));
+    }
+    .resume-panel {
+      background-image: radial-gradient(ellipse at 85% 50%, rgba(126,83,255,.22), transparent 43%), linear-gradient(120deg, rgba(34,26,52,.96), rgba(13,15,25,.98));
+    }
+    .contact-panel {
+      background-image: radial-gradient(ellipse at 50% 0%, rgba(130,84,255,.23), transparent 55%), radial-gradient(ellipse at 100% 100%, rgba(55,145,220,.1), transparent 45%), linear-gradient(145deg, rgba(30,23,43,.94), rgba(13,13,21,.98));
+    }
+    .tag,
+    .availability {
+      background-image: linear-gradient(135deg, rgba(41,31,62,.72), rgba(15,17,27,.86));
+    }
+    .experience-card:hover,
+    .collection-card:hover,
+    .service-card:hover,
+    .software-card:hover,
+    .core-skill:hover,
+    .contact-detail:hover {
+      border-color: rgba(170,139,255,.68);
+      box-shadow: 0 14px 38px rgba(72,48,130,.16), inset 0 1px 0 rgba(255,255,255,.045);
+    }
+    .collection-cover .collection-art,
+    .project-art {
+      filter:saturate(1.12);
+    }
+    .filter-btn:hover,
+    .filter-btn.active,
+    .experience-badge,
+    .resume-status,
+    .check {
+      border-color: rgba(164,133,255,.5);
+      background-color: rgba(133,91,255,.16);
+      color: #d8caff;
+    }
+    .btn-secondary,
+    .contact-link {
+      border-color: rgba(151,125,255,.32);
+      background: linear-gradient(135deg, rgba(39,30,59,.72), rgba(15,17,27,.84));
+    }
+    .btn-secondary:hover,
+    .contact-link:hover {
+      border-color: rgba(176,144,255,.75);
+      background: linear-gradient(135deg, rgba(67,45,100,.75), rgba(18,24,39,.92));
+    }
+    @media (max-width:680px) {
+      .hero-orbit { opacity:.3; }
+      .motion-core { width:82px; height:82px; }
+      .motion-ring-one { inset:58px 20px; }
+      .motion-ring-two { inset:30px 72px; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      .hero-orbit,.motion-ring-one,.motion-ring-two,.motion-core,.motion-streak { animation:none !important; }
+    }
+
   </style>
 </head>
 <body>
@@ -313,7 +461,7 @@
 
   <main>
     <section class="hero" id="home">
-      <div class="hero-orbit"><span class="orbit-glow"></span></div>
+      <div class="hero-orbit" aria-hidden="true"><span class="orbit-glow"></span><span class="motion-ring motion-ring-one"></span><span class="motion-ring motion-ring-two"></span><span class="motion-core"></span><span class="motion-streak"></span></div>
       <div class="container">
         <div class="hero-content reveal">
           <div class="availability"><span class="availability-dot"></span> Graphic designer · Open to opportunities</div>
