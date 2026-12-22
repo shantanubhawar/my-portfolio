@@ -43,6 +43,7 @@
     .nav { height: 78px; display: flex; align-items: center; justify-content: space-between; }
     .brand { display: inline-flex; align-items: center; gap: 11px; font: 800 15px 'Manrope', sans-serif; letter-spacing: -.04em; }
     .brand-mark { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 11px; background: linear-gradient(135deg, rgba(163,107,255,.22), rgba(69,181,233,.15)); border: 1px solid rgba(163,107,255,.35); color: #d8c9ff; font-size: 12px; }
+    .brand-logo { width: 38px; height: 38px; object-fit: contain; display: block; }
     .nav-links { display: flex; align-items: center; gap: 32px; list-style: none; margin: 0; padding: 0; }
     .nav-links a { color: #b9b7c5; font-size: 12px; font-weight: 600; transition: color .2s; }
     .nav-links a:hover, .nav-links a.active { color: white; }
@@ -239,7 +240,7 @@
 <body>
   <header class="site-header" id="top">
     <div class="container nav">
-      <a class="brand" href="#home" aria-label="Shantanu Bhawar home"><span class="brand-mark">SB.</span><span>SHANTANU BHAWAR</span></a>
+      <a class="brand" href="#home" aria-label="Shantanu Bhawar home"><img class="brand-logo" src="images/main-logo.png" alt="Shantanu Bhawar logo"><span>SHANTANU BHAWAR</span></a>
       <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
       <ul class="nav-links" id="navLinks">
         <li><a href="#home">Home</a></li><li><a href="#about">About</a></li><li><a href="#experience">Experience</a></li><li><a href="#work">Work</a></li><li><a class="nav-contact" href="#contact">Contact ↗</a></li>
@@ -339,10 +340,10 @@
         <div class="section-heading reveal"><span class="eyebrow">What I bring</span><h2>Tools & <span class="gradient-text">Skills.</span></h2><p>The tools I use. The skills I bring.</p></div>
         <div class="eyebrow" style="margin-bottom:17px">Software</div>
         <div class="software-grid">
-          <div class="software-card reveal"><img src="https://cdn.simpleicons.org/adobephotoshop/31A8FF" alt="Adobe Photoshop logo"><strong>Photoshop</strong></div>
-          <div class="software-card reveal"><img src="https://cdn.simpleicons.org/adobeaftereffects/9999FF" alt="Adobe After Effects logo"><strong>After Effects</strong></div>
-          <div class="software-card reveal"><img src="https://cdn.simpleicons.org/davinciresolve/FFFFFF" alt="DaVinci Resolve logo"><strong>DaVinci Resolve</strong></div>
-          <div class="software-card reveal"><img src="https://cdn.simpleicons.org/blender/F5792A" alt="Blender logo"><strong>Blender</strong></div>
+          <div class="software-card reveal"><img src="images/photoshop.png" alt="Adobe Photoshop logo"><strong>Photoshop</strong></div>
+          <div class="software-card reveal"><img src="images/after-effects.png" alt="Adobe After Effects logo"><strong>After Effects</strong></div>
+          <div class="software-card reveal"><img src="images/davinci-resolve.png" alt="DaVinci Resolve logo"><strong>DaVinci Resolve</strong></div>
+          <div class="software-card reveal"><img src="images/blender.png" alt="Blender logo"><strong>Blender</strong></div>
         </div>
         <div class="eyebrow" style="margin:54px 0 17px">Core Skills</div>
         <div class="core-skills">
