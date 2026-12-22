@@ -186,6 +186,54 @@
       .contact-panel { padding: 48px 20px; }
       .footer-inner { flex-direction: column; align-items: flex-start; }
     }
+
+    /* Collection-card portfolio update */
+    .collection-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px; }
+    .collection-card { position:relative; overflow:hidden; border:1px solid rgba(255,255,255,.1); border-radius:18px; padding:24px; background:linear-gradient(145deg,rgba(23,20,35,.96),rgba(12,12,19,.98)); transition:transform .3s,border-color .3s,box-shadow .3s; cursor:pointer; }
+    .collection-card:hover,.collection-card:focus-visible { transform:translateY(-5px); border-color:rgba(163,107,255,.55); box-shadow:0 18px 48px rgba(0,0,0,.3); outline:none; }
+    .collection-card::before { content:''; position:absolute; width:260px; height:180px; right:-110px; top:-100px; background:rgba(132,78,222,.2); filter:blur(65px); pointer-events:none; }
+    .collection-stack { height:225px; display:flex; align-items:center; justify-content:center; position:relative; perspective:900px; margin:0 auto 18px; }
+    .collection-cover { position:absolute; width:145px; height:185px; border-radius:11px; overflow:hidden; border:1px solid rgba(255,255,255,.18); box-shadow:0 16px 35px rgba(0,0,0,.45); transition:transform .45s cubic-bezier(.2,.8,.2,1); }
+    .collection-cover::after { content:''; position:absolute; inset:0; background:linear-gradient(145deg,rgba(255,255,255,.13),transparent 42%,rgba(0,0,0,.24)); }
+    .collection-cover.left { transform:translate(-76px,14px) rotate(-13deg); z-index:1; }
+    .collection-cover.middle { transform:translateY(-5px) scale(1.04); z-index:3; }
+    .collection-cover.right { transform:translate(76px,14px) rotate(13deg); z-index:2; }
+    .collection-card:hover .collection-cover.left { transform:translate(-94px,19px) rotate(-17deg); }
+    .collection-card:hover .collection-cover.middle { transform:translateY(-13px) scale(1.09); }
+    .collection-card:hover .collection-cover.right { transform:translate(94px,19px) rotate(17deg); }
+    .collection-art { width:100%; height:100%; display:flex; align-items:flex-end; padding:13px; font:800 13px 'Manrope',sans-serif; letter-spacing:.12em; color:white; text-shadow:0 2px 10px #000; }
+    .collection-art.art-one { background:radial-gradient(circle at 72% 22%,rgba(238,191,255,.9),transparent 17%),linear-gradient(145deg,#442269,#14101f 58%,#9a5cda); }
+    .collection-art.art-two { background:radial-gradient(circle at 25% 26%,rgba(156,139,255,.9),transparent 19%),linear-gradient(155deg,#1b2444,#593b91 58%,#090911); }
+    .collection-art.art-three { background:radial-gradient(circle at 70% 25%,rgba(255,176,220,.85),transparent 17%),linear-gradient(145deg,#421c52,#15101e 58%,#9251b8); }
+    .collection-art.art-four { background:radial-gradient(circle at 50% 25%,rgba(137,224,255,.85),transparent 18%),linear-gradient(145deg,#174252,#17172e 58%,#7652a9); }
+    .collection-art.art-five { background:radial-gradient(circle at 65% 20%,rgba(255,207,153,.9),transparent 17%),linear-gradient(145deg,#69382f,#17121f 58%,#b65d7c); }
+    .collection-art.art-six { background:radial-gradient(circle at 35% 25%,rgba(150,255,218,.85),transparent 18%),linear-gradient(145deg,#174d45,#171729 58%,#7354b4); }
+    .collection-card h3 { position:relative; font:700 19px 'Manrope',sans-serif; margin:0 0 6px; }
+    .collection-card p { position:relative; color:var(--muted); font-size:12px; margin:0 0 15px; }
+    .collection-open { position:relative; display:flex; justify-content:space-between; align-items:center; color:#c2a3ff; font-size:10px; font-weight:700; letter-spacing:.12em; }
+    .collection-open b { font-size:19px; }
+    .collection-detail { display:none; padding:112px 0 90px; min-height:70vh; }
+    .collection-detail.active { display:block; }
+    .collection-back { display:inline-flex; margin-bottom:28px; color:#c2a3ff; font-size:12px; font-weight:700; }
+    .collection-detail h2 { font:700 clamp(35px,5vw,55px)/1.08 'Manrope',sans-serif; letter-spacing:-.055em; margin:15px 0; }
+    .collection-detail-intro { color:var(--muted); max-width:650px; margin:0 0 32px; font-size:14px; }
+    .collection-projects { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
+    .collection-project { min-height:230px; border:1px dashed rgba(163,107,255,.35); border-radius:15px; padding:20px; display:flex; flex-direction:column; justify-content:flex-end; background:linear-gradient(145deg,rgba(91,54,135,.13),rgba(15,15,22,.9)); }
+    .collection-project small { color:#bd96ff; font-size:9px; letter-spacing:.16em; }
+    .collection-project strong { font:700 17px 'Manrope',sans-serif; margin-top:7px; }
+    .collection-project span { color:var(--muted); font-size:11px; margin-top:5px; }
+    .software-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:17px; }
+    .software-card { min-height:180px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px; border:1px solid rgba(163,107,255,.32); border-radius:15px; background:linear-gradient(145deg,rgba(30,23,43,.82),rgba(13,13,18,.96)); transition:transform .25s,border-color .25s; position:relative; overflow:hidden; }
+    .software-card:hover { transform:translateY(-5px); border-color:#a96aff; }
+    .software-card::before { content:''; position:absolute; width:170px; height:110px; right:-90px; bottom:-70px; background:radial-gradient(ellipse,rgba(132,68,210,.28),transparent 70%); }
+    .software-card img { width:54px; height:54px; object-fit:contain; position:relative; z-index:1; }
+    .software-card strong { position:relative; z-index:1; font-size:13px; }
+    .core-skills { display:flex; gap:13px; flex-wrap:nowrap; }
+    .core-skill { flex:1; text-align:center; border:1px solid rgba(163,107,255,.55); border-radius:10px; padding:15px 10px; background:rgba(24,17,33,.4); color:#e9e2f2; font-size:12px; font-weight:600; transition:background .2s,transform .2s; }
+    .core-skill:hover { background:rgba(143,95,255,.12); transform:translateY(-3px); }
+    @media(max-width:900px) { .software-grid { grid-template-columns:repeat(2,1fr); } .core-skills { flex-wrap:wrap; } .core-skill { flex:1 1 calc(50% - 13px); } }
+    @media(max-width:680px) { .collection-grid { grid-template-columns:1fr; } .collection-stack { height:210px; } .collection-cover { width:128px; height:168px; } .collection-cover.left { transform:translate(-66px,13px) rotate(-13deg); } .collection-cover.right { transform:translate(66px,13px) rotate(13deg); } .collection-card:hover .collection-cover.left { transform:translate(-77px,17px) rotate(-16deg); } .collection-card:hover .collection-cover.right { transform:translate(77px,17px) rotate(16deg); } .collection-projects { grid-template-columns:1fr; } .software-grid { gap:10px; } .software-card { min-height:150px; } .software-card img { width:47px;height:47px; } .core-skill { flex:1 1 100%; } }
+
   </style>
 </head>
 <body>
@@ -249,36 +297,62 @@
 
     <section class="section" id="work">
       <div class="container">
-        <div class="work-head"><div class="section-heading reveal"><span class="eyebrow">Selected work</span><h2>A space for <span class="gradient-text">good ideas.</span></h2><p>A selection of design categories and project slots. Replace these placeholders with your actual work when ready.</p></div></div>
-        <div class="filter-row reveal" role="group" aria-label="Filter projects">
-          <button class="filter-btn active" data-filter="all">All work</button><button class="filter-btn" data-filter="social">Social media</button><button class="filter-btn" data-filter="branding">Branding</button><button class="filter-btn" data-filter="promo">Promotional</button><button class="filter-btn" data-filter="digital">Digital creatives</button>
+        <div class="section-heading reveal"><span class="eyebrow">Selected work</span><h2>Explore my <span class="gradient-text">collections.</span></h2><p>Browse my work by creative discipline. Each collection opens its own project page.</p></div>
+        <div class="collection-grid">
+          <article class="collection-card reveal" tabindex="0" role="button" data-collection="graphic-design" aria-label="Open Graphic Design collection">
+            <div class="collection-stack">
+              <div class="collection-cover left"><div class="collection-art art-one">SOCIAL</div></div>
+              <div class="collection-cover middle"><div class="collection-art art-two">VISUAL</div></div>
+              <div class="collection-cover right"><div class="collection-art art-three">BRAND</div></div>
+            </div>
+            <h3>Graphic Design</h3><p>Social media designs, visual communication and digital creatives.</p><div class="collection-open"><span>EXPLORE COLLECTION</span><b>↗</b></div>
+          </article>
+          <article class="collection-card reveal" tabindex="0" role="button" data-collection="motion-graphics" aria-label="Open Motion Graphics collection">
+            <div class="collection-stack">
+              <div class="collection-cover left"><div class="collection-art art-four">TYPE</div></div>
+              <div class="collection-cover middle"><div class="collection-art art-five">MOTION</div></div>
+              <div class="collection-cover right"><div class="collection-art art-six">LOGO</div></div>
+            </div>
+            <h3>Motion Graphics</h3><p>Animated typography, logo animation and motion design.</p><div class="collection-open"><span>EXPLORE COLLECTION</span><b>↗</b></div>
+          </article>
+          <article class="collection-card reveal" tabindex="0" role="button" data-collection="video-editing" aria-label="Open Video Editing collection">
+            <div class="collection-stack">
+              <div class="collection-cover left"><div class="collection-art art-three">FRAME</div></div>
+              <div class="collection-cover middle"><div class="collection-art art-four">STORY</div></div>
+              <div class="collection-cover right"><div class="collection-art art-one">COLOR</div></div>
+            </div>
+            <h3>Video Editing</h3><p>Video edits, visual pacing, transitions and color work.</p><div class="collection-open"><span>EXPLORE COLLECTION</span><b>↗</b></div>
+          </article>
+          <article class="collection-card reveal" tabindex="0" role="button" data-collection="3d" aria-label="Open 3D Artist collection">
+            <div class="collection-stack">
+              <div class="collection-cover left"><div class="collection-art art-five">SCENE</div></div>
+              <div class="collection-cover middle"><div class="collection-art art-six">3D ART</div></div>
+              <div class="collection-cover right"><div class="collection-art art-two">RENDER</div></div>
+            </div>
+            <h3>3D Artist</h3><p>Blender projects, 3D scenes and visual experiments.</p><div class="collection-open"><span>EXPLORE COLLECTION</span><b>↗</b></div>
+          </article>
         </div>
-        <div class="project-grid">
-          <article class="project-card reveal" data-category="social"><div class="project-art" style="--art-a:rgba(154,91,255,.58);--art-b:rgba(55,120,232,.42)"><div class="art-placeholder"><strong>01 / SOCIAL</strong><span>Replace with project image</span></div></div><div class="project-info"><span class="project-category">Social Media Design</span><h3>Social Content Series</h3><p>Placeholder for a social media design project. Add your actual visual and project details here.</p></div></article>
-          <article class="project-card reveal" data-category="branding"><div class="project-art" style="--art-a:rgba(83,108,255,.55);--art-b:rgba(152,85,224,.42)"><div class="art-placeholder"><strong>02 / BRAND</strong><span>Replace with project image</span></div></div><div class="project-info"><span class="project-category">Branding</span><h3>Brand Identity Concept</h3><p>Placeholder for a branding project. Replace this card with genuine identity work when available.</p></div></article>
-          <article class="project-card reveal" data-category="promo"><div class="project-art" style="--art-a:rgba(174,82,211,.5);--art-b:rgba(50,146,224,.45)"><div class="art-placeholder"><strong>03 / PROMO</strong><span>Replace with project image</span></div></div><div class="project-info"><span class="project-category">Promotional Design</span><h3>Campaign Creative</h3><p>Placeholder for a promotional design project. Add the brief, objective and final artwork.</p></div></article>
-          <article class="project-card reveal" data-category="digital"><div class="project-art" style="--art-a:rgba(100,80,220,.58);--art-b:rgba(45,161,205,.38)"><div class="art-placeholder"><strong>04 / DIGITAL</strong><span>Replace with project image</span></div></div><div class="project-info"><span class="project-category">Digital Creatives</span><h3>Digital Visual Concepts</h3><p>Placeholder for digital creative work. Replace with an original design from your portfolio.</p></div></article>
-        </div>
-        <p class="placeholder-note">Note: These are layout placeholders, not claims of completed client projects.</p>
       </div>
     </section>
-
     <section class="section skills-section" id="skills">
       <div class="container">
-        <div class="section-heading reveal"><span class="eyebrow">What I bring</span><h2>Tools, skills & <span class="gradient-text">collaboration.</span></h2><p>A practical mix of design tools and people skills developed through professional work.</p></div>
-        <div class="skills-grid">
-          <div class="skill reveal"><span class="skill-icon">Ps</span><span>Adobe Photoshop</span></div>
-          <div class="skill reveal"><span class="skill-icon">Ca</span><span>Canva</span></div>
-          <div class="skill reveal"><span class="skill-icon">CD</span><span>CorelDRAW</span></div>
-          <div class="skill reveal"><span class="skill-icon">Fi</span><span>Filmora</span></div>
-          <div class="skill reveal"><span class="skill-icon">✳</span><span>Social Media Design</span></div>
-          <div class="skill reveal"><span class="skill-icon">◈</span><span>Visual Communication</span></div>
-          <div class="skill reveal"><span class="skill-icon">↗</span><span>Client Communication</span></div>
-          <div class="skill reveal"><span class="skill-icon">◎</span><span>Team Collaboration</span></div>
+        <div class="section-heading reveal"><span class="eyebrow">What I bring</span><h2>Tools & <span class="gradient-text">Skills.</span></h2><p>The tools I use. The skills I bring.</p></div>
+        <div class="eyebrow" style="margin-bottom:17px">Software</div>
+        <div class="software-grid">
+          <div class="software-card reveal"><img src="https://cdn.simpleicons.org/adobephotoshop/31A8FF" alt="Adobe Photoshop logo"><strong>Photoshop</strong></div>
+          <div class="software-card reveal"><img src="https://cdn.simpleicons.org/adobeaftereffects/9999FF" alt="Adobe After Effects logo"><strong>After Effects</strong></div>
+          <div class="software-card reveal"><img src="https://cdn.simpleicons.org/davinciresolve/FFFFFF" alt="DaVinci Resolve logo"><strong>DaVinci Resolve</strong></div>
+          <div class="software-card reveal"><img src="https://cdn.simpleicons.org/blender/F5792A" alt="Blender logo"><strong>Blender</strong></div>
+        </div>
+        <div class="eyebrow" style="margin:54px 0 17px">Core Skills</div>
+        <div class="core-skills">
+          <div class="core-skill">Social Media Design</div>
+          <div class="core-skill">Visual Communication</div>
+          <div class="core-skill">Client Communication</div>
+          <div class="core-skill">Team Collaboration</div>
         </div>
       </div>
     </section>
-
     <section class="section" id="contact">
       <div class="container">
         <div class="contact-panel reveal">
@@ -292,6 +366,17 @@
       </div>
     </section>
   </main>
+
+
+  <section class="collection-detail" id="collectionDetail" aria-live="polite">
+    <div class="container">
+      <a href="#work" class="collection-back" id="collectionBack">← Back to all collections</a>
+      <span class="eyebrow">Project collection</span>
+      <h2 id="collectionTitle">Graphic Design</h2>
+      <p class="collection-detail-intro" id="collectionIntro"></p>
+      <div class="collection-projects" id="collectionProjects"></div>
+    </div>
+  </section>
 
   <footer><div class="container footer-inner"><span>© <span id="year"></span> <strong>Shantanu Bhawar</strong>. All rights reserved.</span><a href="#home">Back to top ↑</a></div></footer>
 
@@ -340,6 +425,67 @@
         card.hidden = filter !== 'all' && card.dataset.category !== filter;
       });
     }));
+
+
+    // Collection pages: each collection gets its own shareable URL state.
+    const collectionData = {
+      "graphic-design": { title:"Graphic Design", intro:"Social media design, visual communication and digital creative projects.", projects:["Social Media Design 01","Social Media Design 02","Promotional Creative","Brand / Visual Design"] },
+      "motion-graphics": { title:"Motion Graphics", intro:"Motion design, animated typography and logo animation projects.", projects:["Motion Graphics Project 01","Logo Animation","Typography Animation","Motion Study"] },
+      "video-editing": { title:"Video Editing", intro:"Edited video projects, pacing, transitions and color work.", projects:["Video Edit 01","Short-form Video","Editing Breakdown","Color Grading"] },
+      "3d": { title:"3D Artist", intro:"Blender projects, 3D scenes, modeling and visual experiments.", projects:["Blender Project 01","3D Environment","Model / Material Study","Final Render"] }
+    };
+    const mainSections = [...document.querySelectorAll('main > section')];
+    const collectionDetail = document.getElementById('collectionDetail');
+    const collectionTitle = document.getElementById('collectionTitle');
+    const collectionIntro = document.getElementById('collectionIntro');
+    const collectionProjects = document.getElementById('collectionProjects');
+    function showCollection(key, updateUrl = true) {
+      const data = collectionData[key];
+      if (!data) return;
+      collectionTitle.textContent = data.title;
+      collectionIntro.textContent = data.intro + ' Project previews are ready to be replaced with your actual work.';
+      collectionProjects.replaceChildren();
+      data.projects.forEach((name, index) => {
+        const card = document.createElement('article');
+        card.className = 'collection-project';
+        const number = document.createElement('small');
+        number.textContent = 'PROJECT ' + String(index + 1).padStart(2, '0');
+        const title = document.createElement('strong');
+        title.textContent = name;
+        const note = document.createElement('span');
+        note.textContent = 'Project artwork and details will be added here.';
+        card.append(number, title, note);
+        collectionProjects.append(card);
+      });
+      mainSections.forEach(section => section.style.display = 'none');
+      collectionDetail.classList.add('active');
+      if (updateUrl) history.pushState({collection:key}, '', '#collection/' + key);
+      window.scrollTo({top:0, behavior:'smooth'});
+    }
+    function closeCollection(updateUrl = true) {
+      collectionDetail.classList.remove('active');
+      mainSections.forEach(section => section.style.display = '');
+      if (updateUrl) history.pushState({}, '', '#work');
+      document.getElementById('work').scrollIntoView({behavior:'smooth'});
+    }
+    document.querySelectorAll('.collection-card').forEach(card => {
+      const open = () => showCollection(card.dataset.collection);
+      card.addEventListener('click', open);
+      card.addEventListener('keydown', event => {
+        if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); open(); }
+      });
+    });
+    document.getElementById('collectionBack').addEventListener('click', event => {
+      event.preventDefault();
+      closeCollection();
+    });
+    window.addEventListener('popstate', () => {
+      const match = location.hash.match(/^#collection\/(.+)$/);
+      if (match) showCollection(match[1], false);
+      else if (collectionDetail.classList.contains('active')) closeCollection(false);
+    });
+    const initialCollection = location.hash.match(/^#collection\/(.+)$/);
+    if (initialCollection) showCollection(initialCollection[1], false);
 
     // Current year in footer
     document.getElementById('year').textContent = new Date().getFullYear();
