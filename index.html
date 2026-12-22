@@ -213,11 +213,13 @@
     .collection-card p { position:relative; color:var(--muted); font-size:12px; margin:0 0 15px; }
     .collection-open { position:relative; display:flex; justify-content:space-between; align-items:center; color:#c2a3ff; font-size:10px; font-weight:700; letter-spacing:.12em; }
     .collection-open b { font-size:19px; }
-    .collection-detail { display:none; padding:112px 0 90px; min-height:70vh; opacity:0; transform:translateY(22px) scale(.99); transition:opacity .45s ease,transform .55s cubic-bezier(.2,.7,.2,1); }
+    .collection-detail { display:none; padding:112px 0 90px; min-height:70vh; opacity:0; transform:translateY(28px) scale(.985); transition:opacity .55s ease,transform .65s cubic-bezier(.2,.7,.2,1); }
     .collection-detail.active { display:block; }
     .collection-detail.is-visible { opacity:1; transform:translateY(0) scale(1); }
-    main > section { transition:opacity .35s ease,transform .4s cubic-bezier(.2,.7,.2,1); }
-    main > section.page-transition-out { opacity:0; transform:translateY(-14px); pointer-events:none; }
+    main > section { opacity:1; transform:translateY(0); transition:opacity .45s ease,transform .55s cubic-bezier(.2,.7,.2,1); }
+    main > section.page-transition-out { opacity:0; transform:translateY(-18px); pointer-events:none; }
+    .collection-back { transition:color .2s,transform .25s; }
+    .collection-back:hover { color:#fff; transform:translateX(-4px); }
     .collection-project { transition:transform .35s ease,border-color .35s ease,background .35s ease; }
     .collection-project:hover { transform:translateY(-5px); border-color:rgba(163,107,255,.7); }
     @media (prefers-reduced-motion: reduce) { .collection-detail, main > section { transition:none !important; } }
@@ -411,14 +413,11 @@
     window.addEventListener('scroll', updateHeader, { passive: true });
 
     // Reveal elements when they enter the viewport
-    const revealObserver = new IntersectionObserver((entries, observer) => {
+    const revealObserver = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
-        }
+        entry.target.classList.toggle('visible', entry.isIntersecting);
       });
-    }, { threshold: 0.12 });
+    }, { threshold: 0.12, rootMargin: '0px 0px -5% 0px' });
     document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
     // Project category filters
@@ -467,12 +466,15 @@
         collectionProjects.append(card);
       });
 
-      mainSections.forEach(section => section.classList.add('page-transition-out'));
       collectionDetail.classList.add('active');
-      requestAnimationFrame(() => requestAnimationFrame(() => collectionDetail.classList.add('is-visible')));
+      collectionDetail.getBoundingClientRect();
+      requestAnimationFrame(() => {
+        mainSections.forEach(section => section.classList.add('page-transition-out'));
+        collectionDetail.classList.add('is-visible');
+      });
       collectionTransitionTimer = setTimeout(() => {
         mainSections.forEach(section => { section.style.display = 'none'; });
-      }, 420);
+      }, 560);
 
       if (updateUrl) history.pushState({collection:key}, '', '#collection/' + key);
       window.scrollTo({top:0, behavior:'smooth'});
@@ -488,7 +490,7 @@
           section.classList.remove('page-transition-out');
         });
         document.getElementById('work').scrollIntoView({behavior:'smooth', block:'start'});
-      }, 420);
+      }, 560);
     }
     document.querySelectorAll('.collection-card').forEach(card => {
       const open = () => showCollection(card.dataset.collection);
