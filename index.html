@@ -282,21 +282,6 @@
     .collection-open { position:relative; display:flex; justify-content:space-between; align-items:center; color:#c2a3ff; font-size:10px; font-weight:700; letter-spacing:.12em; }
     .collection-open b { font-size:19px; }
     .collection-detail { display:none; padding:112px 0 90px; min-height:70vh; opacity:0; transform:translateY(28px) scale(.985); transition:opacity .55s ease,transform .65s cubic-bezier(.2,.7,.2,1); }
-    /* Keep the collection-page ambient background viewport-sized, not stretched with page height. */
-    .collection-detail { isolation:isolate; position:relative; }
-    .collection-detail::before {
-      content:"";
-      position:fixed;
-      inset:0;
-      z-index:-1;
-      pointer-events:none;
-      background:
-        radial-gradient(ellipse 520px 360px at 12% 18%, rgba(104,63,214,.17), transparent 72%),
-        radial-gradient(ellipse 560px 390px at 88% 32%, rgba(64,87,210,.14), transparent 72%),
-        radial-gradient(ellipse 620px 340px at 52% 92%, rgba(39,151,190,.10), transparent 72%);
-      background-repeat:no-repeat;
-      background-size:100% 100%;
-    }
     .collection-detail.active { display:block; }
     .collection-detail.is-visible { opacity:1; transform:translateY(0) scale(1); }
     main > section { opacity:1; transform:translateY(0); transition:opacity .45s ease,transform .55s cubic-bezier(.2,.7,.2,1); }
@@ -481,10 +466,19 @@
     }
 
 
-    /* Full-page ambient blurred gradient spots */
+    /* Keep ambient gradients tied to the viewport, not the full document height. */
     body {
+      position: relative;
+      isolation: isolate;
       background-color: #08080d;
-      background-image:
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
         radial-gradient(ellipse 32% 15% at 12% 7%, rgba(126,82,232,.23) 0%, rgba(126,82,232,.11) 38%, transparent 76%),
         radial-gradient(ellipse 27% 13% at 83% 13%, rgba(72,91,207,.2) 0%, rgba(72,91,207,.09) 42%, transparent 78%),
         radial-gradient(ellipse 35% 16% at 54% 27%, rgba(146,75,220,.16) 0%, rgba(146,75,220,.07) 44%, transparent 78%),
@@ -495,7 +489,7 @@
         radial-gradient(ellipse 30% 14% at 82% 91%, rgba(67,99,205,.17) 0%, rgba(67,99,205,.07) 43%, transparent 78%),
         radial-gradient(ellipse 24% 12% at 52% 98%, rgba(145,78,215,.13) 0%, transparent 78%);
       background-repeat: no-repeat;
-      background-size: 100% 100%;
+      background-size: 100vw 100vh;
     }
     /* Remove the previous hero-only wave treatment; the gradient field now spans the page. */
     .hero::before,
