@@ -213,8 +213,14 @@
     .collection-card p { position:relative; color:var(--muted); font-size:12px; margin:0 0 15px; }
     .collection-open { position:relative; display:flex; justify-content:space-between; align-items:center; color:#c2a3ff; font-size:10px; font-weight:700; letter-spacing:.12em; }
     .collection-open b { font-size:19px; }
-    .collection-detail { display:none; padding:112px 0 90px; min-height:70vh; }
+    .collection-detail { display:none; padding:112px 0 90px; min-height:70vh; opacity:0; transform:translateY(22px) scale(.99); transition:opacity .45s ease,transform .55s cubic-bezier(.2,.7,.2,1); }
     .collection-detail.active { display:block; }
+    .collection-detail.is-visible { opacity:1; transform:translateY(0) scale(1); }
+    main > section { transition:opacity .35s ease,transform .4s cubic-bezier(.2,.7,.2,1); }
+    main > section.page-transition-out { opacity:0; transform:translateY(-14px); pointer-events:none; }
+    .collection-project { transition:transform .35s ease,border-color .35s ease,background .35s ease; }
+    .collection-project:hover { transform:translateY(-5px); border-color:rgba(163,107,255,.7); }
+    @media (prefers-reduced-motion: reduce) { .collection-detail, main > section { transition:none !important; } }
     .collection-back { display:inline-flex; margin-bottom:28px; color:#c2a3ff; font-size:12px; font-weight:700; }
     .collection-detail h2 { font:700 clamp(35px,5vw,55px)/1.08 'Manrope',sans-serif; letter-spacing:-.055em; margin:15px 0; }
     .collection-detail-intro { color:var(--muted); max-width:650px; margin:0 0 32px; font-size:14px; }
@@ -440,9 +446,11 @@
     const collectionTitle = document.getElementById('collectionTitle');
     const collectionIntro = document.getElementById('collectionIntro');
     const collectionProjects = document.getElementById('collectionProjects');
+    let collectionTransitionTimer;
     function showCollection(key, updateUrl = true) {
       const data = collectionData[key];
       if (!data) return;
+      clearTimeout(collectionTransitionTimer);
       collectionTitle.textContent = data.title;
       collectionIntro.textContent = data.intro + ' Project previews are ready to be replaced with your actual work.';
       collectionProjects.replaceChildren();
@@ -458,16 +466,29 @@
         card.append(number, title, note);
         collectionProjects.append(card);
       });
-      mainSections.forEach(section => section.style.display = 'none');
+
+      mainSections.forEach(section => section.classList.add('page-transition-out'));
       collectionDetail.classList.add('active');
+      requestAnimationFrame(() => requestAnimationFrame(() => collectionDetail.classList.add('is-visible')));
+      collectionTransitionTimer = setTimeout(() => {
+        mainSections.forEach(section => { section.style.display = 'none'; });
+      }, 420);
+
       if (updateUrl) history.pushState({collection:key}, '', '#collection/' + key);
       window.scrollTo({top:0, behavior:'smooth'});
     }
     function closeCollection(updateUrl = true) {
-      collectionDetail.classList.remove('active');
-      mainSections.forEach(section => section.style.display = '');
+      clearTimeout(collectionTransitionTimer);
+      collectionDetail.classList.remove('is-visible');
       if (updateUrl) history.pushState({}, '', '#work');
-      document.getElementById('work').scrollIntoView({behavior:'smooth'});
+      collectionTransitionTimer = setTimeout(() => {
+        collectionDetail.classList.remove('active');
+        mainSections.forEach(section => {
+          section.style.display = '';
+          section.classList.remove('page-transition-out');
+        });
+        document.getElementById('work').scrollIntoView({behavior:'smooth', block:'start'});
+      }, 420);
     }
     document.querySelectorAll('.collection-card').forEach(card => {
       const open = () => showCollection(card.dataset.collection);
