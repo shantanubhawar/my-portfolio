@@ -71,10 +71,10 @@
     .hero-meta { display: flex; gap: 38px; margin-top: 75px; padding-top: 23px; border-top: 1px solid var(--line); max-width: 570px; }
     .hero-meta strong { display: block; font: 700 20px 'Manrope', sans-serif; letter-spacing: -.04em; }
     .hero-meta span { color: var(--muted); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; }
-    .hero-orbit { position: absolute; width: 450px; height: 450px; right: -15px; top: 50%; transform: translateY(-42%); border: 1px solid rgba(174,146,255,.12); border-radius: 50%; opacity: .7; pointer-events: none; }
-    .hero-orbit::before, .hero-orbit::after { content: ''; position: absolute; border: 1px solid rgba(174,146,255,.1); border-radius: 50%; inset: 45px; }
-    .hero-orbit::after { inset: 100px; background: radial-gradient(circle, rgba(109,91,255,.11), transparent 68%); }
-    .orbit-glow { position: absolute; width: 10px; height: 10px; border-radius: 50%; top: 68px; right: 80px; background: #a77aff; box-shadow: 0 0 24px 7px rgba(167,122,255,.4); }
+    .hero-orbit { position: absolute; width: min(39vw, 470px); height: min(39vw, 470px); right: 3.5%; top: 50%; transform: translateY(-45%); border: 1px solid rgba(174,146,255,.12); border-radius: 48% 52% 58% 42% / 46% 42% 58% 54%; opacity: .88; pointer-events: none; background: radial-gradient(ellipse at 27% 28%, rgba(163,105,255,.38), transparent 37%), radial-gradient(ellipse at 72% 34%, rgba(85,103,255,.3), transparent 42%), radial-gradient(ellipse at 57% 76%, rgba(49,180,220,.22), transparent 43%), radial-gradient(ellipse at 48% 52%, rgba(114,80,235,.16), transparent 64%); box-shadow: inset 0 0 85px rgba(115,91,255,.1), 0 0 90px rgba(87,91,255,.09); }
+    .hero-orbit::before, .hero-orbit::after { content: ''; position: absolute; border: 1px solid rgba(174,146,255,.15); border-radius: 50%; inset: 9%; }
+    .hero-orbit::after { inset: 22%; border-color: rgba(94,185,239,.16); background: radial-gradient(ellipse at 35% 30%, rgba(175,111,255,.2), rgba(82,102,255,.1) 42%, rgba(50,174,220,.07) 62%, transparent 72%); }
+    .orbit-glow { position: absolute; width: 8px; height: 8px; border-radius: 50%; top: 19%; right: 20%; background: #b99aff; box-shadow: 0 0 28px 9px rgba(167,122,255,.42); }
 
     /* About */
     .about-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 90px; align-items: center; }
@@ -173,7 +173,7 @@
     .reveal.visible { opacity: 1; transform: translateY(0); }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } .reveal { opacity: 1; transform: none; } }
     @media (max-width: 900px) {
-      .hero-orbit { right: -220px; opacity: .42; }
+      .hero-orbit { width: min(42vw, 390px); height: min(42vw, 390px); right: 2%; opacity: .52; }
       .about-grid { gap: 45px; }
       .skills-grid { grid-template-columns: repeat(2, 1fr); }
     }
@@ -190,7 +190,7 @@
       .hero h1 { font-size: clamp(52px, 13vw, 78px); }
       .hero-copy { font-size: 13px; }
       .hero-meta { gap: 25px; margin-top: 55px; }
-      .hero-orbit { width: 330px; height: 330px; top: 30%; right: -230px; }
+      .hero-orbit { width: min(62vw, 270px); height: min(62vw, 270px); top: 31%; right: 4%; opacity: .34; }
       .about-grid { grid-template-columns: 1fr; gap: 35px; }
       .about-visual { min-height: 280px; }
       .about-copy h2 { margin-top: 14px; }
@@ -437,7 +437,7 @@
       background: linear-gradient(135deg, rgba(67,45,100,.75), rgba(18,24,39,.92));
     }
     @media (max-width:680px) {
-      .hero-orbit { opacity:.3; }
+      .hero-orbit { opacity:.32; }
       .motion-core { width:82px; height:82px; }
       .motion-ring-one { inset:58px 20px; }
       .motion-ring-two { inset:30px 72px; }
