@@ -1,0 +1,5 @@
+Upload your final resume PDF into this folder and name it exactly:
+Shantanu-Bhawar-Resume.pdf
+
+The final website link will be:
+https://shantanubhawar.github.io/my-portfolio/resume/Shantanu-Bhawar-Resume.pdf
