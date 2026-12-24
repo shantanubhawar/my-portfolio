@@ -137,8 +137,7 @@
     /* Experience */
     .experience-section { background: linear-gradient(180deg, transparent, rgba(19,17,31,.55), transparent); }
     .experience-card { border: 1px solid rgba(255,255,255,.1); background: linear-gradient(125deg, rgba(22,20,34,.94), rgba(13,14,22,.94)); border-radius: 20px; padding: 38px; position: relative; overflow: hidden; }
-    .experience-card::before { content: ''; position: absolute; width: 360px; height: 260px; right: -90px; top: -150px; background: rgba(124,91,255,.17); filter: blur(80px); }
-    .experience-top { display: flex; justify-content: space-between; gap: 20px; align-items: flex-start; position: relative; }
+    .experience-card::before { content: ''; position: absolute; width: 360px; height: 260px; right: -90px; top: -150px; background: rgba(124,91,255,.17); filter: blur(80px); }    .experience-top { display: flex; justify-content: space-between; gap: 20px; align-items: flex-start; position: relative; }
     .experience-top h3 { font: 700 23px 'Manrope', sans-serif; margin: 0 0 7px; letter-spacing: -.04em; }
     .experience-top p { color: var(--muted); margin: 0; font-size: 12px; }
     .experience-badge { border: 1px solid rgba(163,107,255,.35); background: rgba(143,95,255,.1); color: #cbbaff; border-radius: 999px; padding: 8px 13px; white-space: nowrap; font-size: 11px; font-weight: 700; }
@@ -277,8 +276,7 @@
     .collection-card:hover .collection-cover.left { transform:translate(-94px,19px) rotate(-17deg); }
     .collection-card:hover .collection-cover.middle { transform:translateY(-13px) scale(1.09); }
     .collection-card:hover .collection-cover.right { transform:translate(94px,19px) rotate(17deg); }
-    .collection-art { width:100%; height:100%; display:flex; align-items:flex-end; padding:13px; font:800 13px 'Manrope',sans-serif; letter-spacing:.12em; color:white; text-shadow:0 2px 10px #000; }
-    .collection-art.art-one { background:radial-gradient(circle at 72% 22%,rgba(238,191,255,.9),transparent 17%),linear-gradient(145deg,#442269,#14101f 58%,#9a5cda); }
+    .collection-art { width:100%; height:100%; display:flex; align-items:flex-end; padding:13px; font:800 13px 'Manrope',sans-serif; letter-spacing:.12em; color:white; text-shadow:0 2px 10px #000; }    .collection-art.art-one { background:radial-gradient(circle at 72% 22%,rgba(238,191,255,.9),transparent 17%),linear-gradient(145deg,#442269,#14101f 58%,#9a5cda); }
     .collection-art.art-two { background:radial-gradient(circle at 25% 26%,rgba(156,139,255,.9),transparent 19%),linear-gradient(155deg,#1b2444,#593b91 58%,#090911); }
     .collection-art.art-three { background:radial-gradient(circle at 70% 25%,rgba(255,176,220,.85),transparent 17%),linear-gradient(145deg,#421c52,#15101e 58%,#9251b8); }
     .collection-art.art-four { background:radial-gradient(circle at 50% 25%,rgba(137,224,255,.85),transparent 18%),linear-gradient(145deg,#174252,#17172e 58%,#7652a9); }
@@ -417,8 +415,7 @@
       background-image: linear-gradient(145deg, rgba(37,27,57,.88), rgba(13,14,23,.97));
       box-shadow: inset 0 1px 0 rgba(255,255,255,.025);
     }
-    .stat {
-      background-image: linear-gradient(145deg, rgba(31,26,49,.94), rgba(13,15,25,.98));
+    .stat {      background-image: linear-gradient(145deg, rgba(31,26,49,.94), rgba(13,15,25,.98));
     }
     .resume-panel {
       background-image: radial-gradient(ellipse at 85% 50%, rgba(126,83,255,.22), transparent 43%), linear-gradient(120deg, rgba(34,26,52,.96), rgba(13,15,25,.98));
@@ -515,6 +512,124 @@
       animation: none;
     }
 
+  
+    /* Mobile layout refinement — preserve desktop styling */
+    @media (max-width: 680px) {
+      html { scroll-padding-top: 76px; }
+      body { overflow-x: clip; background-attachment: fixed; background-size: auto 100%; }
+      .container { width: calc(100% - 36px); max-width: 520px; }
+      .section { padding: 68px 0; }
+      .section-heading { margin-bottom: 30px; }
+      .section-heading h2, .about-copy h2 { font-size: clamp(30px, 8.2vw, 39px); line-height: 1.12; letter-spacing: -.045em; }
+      .section-heading p, .about-copy p { font-size: 13px; line-height: 1.8; }
+      .eyebrow { font-size: 9px; letter-spacing: .14em; }
+
+      .nav { height: 66px; }
+      .brand { gap: 8px; font-size: 13px; }
+      .brand-logo { width: 32px; height: 32px; }
+      .menu-toggle { width: 40px; height: 40px; flex: 0 0 40px; }
+      .nav-links { top: 66px; left: 18px; right: 18px; padding: 10px; }
+      .nav-links a { font-size: 13px; padding: 12px; }
+
+      .hero { min-height: 0; height: auto; padding: 126px 0 58px; }
+      .hero-content { width: 100%; }
+      .availability { max-width: 100%; white-space: normal; font-size: 10px; margin-bottom: 23px; }
+      .hero h1 { font-size: clamp(43px, 12.8vw, 66px); line-height: 1.02; letter-spacing: -.065em; overflow-wrap: anywhere; }
+      .hero-role { font-size: clamp(15px, 4.2vw, 18px); line-height: 1.45; margin: 19px 0 10px; }
+      .hero-copy { max-width: 100%; font-size: 13px; line-height: 1.75; }
+      .hero-actions { flex-wrap: wrap; gap: 10px; margin-top: 25px; }
+      .btn { min-height: 46px; padding: 0 16px; font-size: 11px; }
+      .hero-meta { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; margin-top: 38px; padding-top: 18px; }
+      .hero-meta strong { font-size: 18px; }
+      .hero-meta span { font-size: 8px; letter-spacing: .05em; line-height: 1.45; }
+
+      .about-grid { grid-template-columns: minmax(0,1fr); gap: 26px; }
+      .about-visual { min-height: 230px; border-radius: 17px; }
+      .about-visual::before { inset: 12px; }
+      .monogram { font-size: clamp(100px, 32vw, 145px); }
+      .visual-caption { left: 23px; bottom: 22px; font-size: 8px; }
+      .about-tags { gap: 7px; margin-top: 20px; }
+      .tag { padding: 7px 9px; font-size: 9px; }
+
+      .experience-card { padding: 21px 17px; border-radius: 16px; }
+      .experience-top { gap: 12px; }
+      .experience-top h3 { font-size: 19px; }
+      .experience-top p { font-size: 11px; }
+      .experience-badge { font-size: 10px; padding: 7px 10px; }
+      .stats { grid-template-columns: repeat(3,minmax(0,1fr)); margin: 23px 0; }
+      .stat { min-width: 0; padding: 14px 8px; }
+      .stat strong, .stat strong span { font-size: clamp(21px, 6vw, 27px); }
+      .stat span { font-size: 8px; letter-spacing: .04em; line-height: 1.4; }
+      .responsibilities { gap: 13px; }
+      .responsibility { font-size: 11px; line-height: 1.6; gap: 9px; }
+
+      .collection-grid, .project-grid, .services-grid, .collection-projects { grid-template-columns: minmax(0,1fr); gap: 14px; }
+      .collection-card { padding: 17px 15px; border-radius: 15px; }
+      .collection-stack { height: 190px; margin-bottom: 13px; }
+      .collection-cover { width: 116px; height: 153px; }
+      .collection-cover.left { transform: translate(-59px,12px) rotate(-12deg); }
+      .collection-cover.right { transform: translate(59px,12px) rotate(12deg); }
+      .collection-card:hover .collection-cover.left { transform: translate(-59px,12px) rotate(-12deg); }
+      .collection-card:hover .collection-cover.right { transform: translate(59px,12px) rotate(12deg); }
+      .collection-card h3 { font-size: 17px; }
+      .collection-card p { font-size: 11px; line-height: 1.65; }
+      .collection-open { font-size: 9px; }
+      .project-art { aspect-ratio: 16 / 10; }
+      .project-info { padding: 17px; }
+      .project-info h3 { font-size: 16px; }
+      .project-info p { font-size: 11px; }
+      .filter-row { gap: 7px; }
+      .filter-btn { padding: 8px 11px; font-size: 9px; }
+
+      .services-grid { grid-template-columns: minmax(0,1fr); }
+      .service-card { min-height: 0; padding: 21px; }
+      .service-card h3 { margin: 20px 0 7px; font-size: 17px; }
+      .service-card p { font-size: 11px; line-height: 1.7; }
+      .resume-panel { align-items: stretch; padding: 23px 19px; gap: 18px; }
+      .resume-panel h2 { font-size: 27px; }
+      .resume-panel p { font-size: 12px; line-height: 1.7; }
+      .resume-panel .btn { align-self: flex-start; max-width: 100%; white-space: normal; text-align: center; }
+
+      .software-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+      .software-card { min-width: 0; min-height: 132px; gap: 11px; padding: 14px 8px; }
+      .software-card img { width: 42px; height: 42px; }
+      .software-card strong { font-size: 11px; text-align: center; }
+      .core-skills { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; }
+      .core-skill { min-width: 0; padding: 12px 8px; font-size: 10px; line-height: 1.45; }
+
+      .contact-panel { padding: 37px 17px; border-radius: 17px; }
+      .contact-panel::before { inset: 8px; }
+      .contact-panel h2 { font-size: clamp(29px, 8vw, 38px); line-height: 1.12; letter-spacing: -.05em; }
+      .contact-panel p { font-size: 12px; line-height: 1.7; }
+      .contact-details { grid-template-columns: minmax(0,1fr); gap: 10px; margin-top: 21px; }
+      .contact-social { min-height: 82px; justify-content: flex-start; padding: 14px; gap: 12px; }
+      .contact-social-icon { width: 38px; height: 38px; flex-basis: 38px; }
+      .contact-social-copy strong { font-size: 13px; }
+      .contact-social-copy span { font-size: 10px; }
+      .footer-inner { align-items: flex-start; gap: 9px; font-size: 9px; }
+      .footer-inner > * { max-width: 100%; overflow-wrap: anywhere; }
+
+      .collection-detail { padding: 92px 0 65px; }
+      .collection-detail h2 { font-size: clamp(31px, 8vw, 40px); }
+      .collection-detail-intro { font-size: 12px; line-height: 1.7; }
+      .collection-project { min-height: 170px; padding: 17px; }
+      .collection-project strong { font-size: 15px; }
+    }
+
+    @media (max-width: 380px) {
+      .container { width: calc(100% - 28px); }
+      .hero h1 { font-size: clamp(39px, 12.2vw, 48px); }
+      .hero-meta { gap: 7px; }
+      .hero-meta strong { font-size: 16px; }
+      .hero-meta span { font-size: 7px; }
+      .stats { gap: 1px; }
+      .stat { padding: 12px 5px; }
+      .stat span { font-size: 7px; }
+      .collection-cover { width: 108px; height: 145px; }
+      .collection-cover.left { transform: translate(-54px,11px) rotate(-12deg); }
+      .collection-cover.right { transform: translate(54px,11px) rotate(12deg); }
+    }
+
   </style>
 </head>
 <body>
@@ -557,7 +672,6 @@
         </div>
       </div>
     </section>
-
     <section class="section experience-section" id="experience">
       <div class="container">
         <div class="section-heading reveal"><span class="eyebrow">Professional background</span><h2>Experience built through <span class="gradient-text">real work.</span></h2><p>Hands-on design experience, client interaction and collaboration in a working creative environment.</p></div>
@@ -697,8 +811,7 @@
 
   <script>
     // Mobile navigation
-    const menuToggle = document.getElementById('menuToggle');
-    const navLinks = document.getElementById('navLinks');
+    const menuToggle = document.getElementById('menuToggle');    const navLinks = document.getElementById('navLinks');
     menuToggle.addEventListener('click', () => {
       const isOpen = navLinks.classList.toggle('open');
       menuToggle.setAttribute('aria-expanded', String(isOpen));
