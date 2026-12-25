@@ -718,6 +718,23 @@
       body::before, body::after { animation: none !important; }
     }
 
+  
+    /* Deep-black background refinement */
+    :root {
+      --bg: #000000;
+      --surface: #080A0F;
+      --surface-2: #0B0F16;
+    }
+    html, body { background-color: #000000 !important; }
+    body { background: #000000 !important; }
+    body::before, body::after { opacity: .18 !important; }
+    .site-header.scrolled { background: rgba(0,0,0,.88) !important; }
+    .about-visual { background: radial-gradient(ellipse at 25% 25%, rgba(40,123,255,.13), transparent 45%), radial-gradient(ellipse at 78% 78%, rgba(56,140,230,.10), transparent 45%), #05070B !important; }
+    .experience-section, .skills-section { background: transparent !important; }
+    .experience-card, .service-card, .resume-panel, .contact-panel { background-color: #05070B; }
+    .project-card { background: #07090D; }
+    .project-art { background-color: #090B10; }
+
   </style>
 </head>
 <body>
