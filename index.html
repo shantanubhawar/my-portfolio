@@ -1167,7 +1167,44 @@
       #contact::before,#contact::after { animation:none !important; }
     }
 
-  </style>
+  
+    /* Final palette cleanup: deep black with blue / cyan only */
+    :root { --purple:#287BFF; --blue:#287BFF; }
+    body::selection { background:rgba(40,123,255,.42); color:#fff; }
+    .experience-section { background:linear-gradient(180deg,transparent,rgba(8,20,38,.48),transparent) !important; }
+    .about-visual { background:radial-gradient(ellipse at 25% 25%,rgba(18,71,184,.30),transparent 48%),radial-gradient(ellipse at 78% 78%,rgba(40,123,255,.22),transparent 48%),linear-gradient(145deg,#0C1727,#080D16 72%) !important; }
+    .monogram { filter:drop-shadow(0 15px 45px rgba(40,123,255,.2)); }
+    .project-card:hover { border-color:rgba(40,123,255,.4) !important; }
+    .project-art { background:#090F19 !important; }
+    .contact-panel { background:radial-gradient(ellipse at 50% 0%,rgba(40,123,255,.24),transparent 58%),linear-gradient(135deg,#0D1A2C,#080D16) !important; }
+    .resume-panel { background:radial-gradient(ellipse at 85% 50%,rgba(18,71,184,.24),transparent 48%),linear-gradient(120deg,#0D1A2C,#080D16) !important; }
+    .experience-card,.project-card,.skill,.contact-panel,.service-card,.resume-panel,.contact-detail,.collection-card,.collection-project,.software-card,.core-skill,.contact-link,.about-visual,.tag,.availability {
+      border-color:rgba(40,123,255,.28) !important;
+    }
+    .skill:hover,.contact-detail:hover,.core-skill:hover,.experience-card:hover,.collection-card:hover,.service-card:hover,.software-card:hover {
+      border-color:rgba(40,123,255,.68) !important;
+    }
+    .contact-social:nth-child(1) { background:linear-gradient(115deg,#1247B8 0%,#287BFF 100%) !important; }
+    .contact-social:nth-child(2) { background:linear-gradient(115deg,#287BFF 0%,#45B5E9 100%) !important; }
+    .contact-social:nth-child(3) { background:linear-gradient(115deg,#45B5E9 0%,#287BFF 100%) !important; }
+    .collection-art.art-one { background:radial-gradient(circle at 72% 22%,rgba(117,216,255,.9),transparent 17%),linear-gradient(145deg,#1247B8,#080D16 58%,#287BFF) !important; }
+    .collection-art.art-two { background:radial-gradient(circle at 25% 26%,rgba(117,216,255,.9),transparent 19%),linear-gradient(155deg,#1b2444,#1247B8 58%,#090911) !important; }
+    .collection-art.art-three { background:radial-gradient(circle at 70% 25%,rgba(117,216,255,.85),transparent 17%),linear-gradient(145deg,#1247B8,#080D16 58%,#1247B8) !important; }
+    .collection-art.art-four { background:radial-gradient(circle at 50% 25%,rgba(137,224,255,.85),transparent 18%),linear-gradient(145deg,#174252,#101b30 58%,#287BFF) !important; }
+    .collection-art.art-five { background:radial-gradient(circle at 65% 20%,rgba(117,216,255,.9),transparent 17%),linear-gradient(145deg,#17466b,#080D16 58%,#1247B8) !important; }
+    .collection-art.art-six { background:radial-gradient(circle at 35% 25%,rgba(150,220,255,.85),transparent 18%),linear-gradient(145deg,#174d65,#101b30 58%,#287BFF) !important; }
+    .motion-core {
+      background:radial-gradient(ellipse at 32% 28%,rgba(190,230,255,.82),transparent 25%),radial-gradient(ellipse at 68% 34%,rgba(40,123,255,.9),transparent 42%),radial-gradient(ellipse at 55% 78%,rgba(44,194,226,.78),transparent 43%),radial-gradient(ellipse at 35% 62%,rgba(18,71,184,.85),transparent 48%) !important;
+      box-shadow:0 0 75px rgba(40,123,255,.25) !important;
+    }
+    .filter-btn:hover,.filter-btn.active,.experience-badge,.resume-status,.check {
+      border-color:rgba(40,123,255,.5) !important;
+      background-color:rgba(40,123,255,.16) !important;
+    }
+    .btn-secondary,.contact-link { border-color:rgba(40,123,255,.32) !important; }
+    .stage-design .stage-type { text-shadow:0 12px 25px rgba(40,123,255,.3) !important; }
+
+</style>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
