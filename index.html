@@ -994,8 +994,177 @@
       .section::after, .collection-detail::after { width:55px; height:36px; top:calc(7% + 68px); opacity:.13; }
       .section:nth-of-type(even)::before, .section:nth-of-type(even)::after { left:auto; right:2%; }
     }
+
     @media(prefers-reduced-motion:reduce) {
       .design-poster, .design-type-card, .typing-caret { animation:none !important; }
+    }
+
+    /* Unique 3D accents for the lower portfolio sections.
+       The repeated floating-panel/swatch decoration is intentionally removed. */
+    .section::before, .section::after { content:none !important; }
+    .section > .container { position:relative; z-index:2; }
+    .section { position:relative; isolation:isolate; }
+    .section::before, .section::after {
+      content:"" !important;
+      display:block;
+      position:absolute;
+      z-index:0;
+      pointer-events:none;
+      opacity:.78;
+      transform-style:preserve-3d;
+    }
+
+    /* About — dimensional monogram tile and a small offset glass layer. */
+    #about::before {
+      content:"Aa" !important;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      right:7%; top:19%;
+      width:clamp(110px,15vw,175px); height:clamp(110px,15vw,175px);
+      border:1px solid rgba(117,216,255,.35);
+      border-radius:18px;
+      color:rgba(117,216,255,.85);
+      background:linear-gradient(145deg,rgba(40,123,255,.24),rgba(5,10,18,.88));
+      box-shadow:18px 18px 0 -7px rgba(40,123,255,.18),0 25px 55px rgba(0,0,0,.45),inset 0 1px rgba(255,255,255,.15);
+      font:800 clamp(48px,7vw,78px)/1 'Manrope',sans-serif;
+      letter-spacing:-.1em;
+      transform:perspective(700px) rotateY(-25deg) rotateX(8deg) rotateZ(8deg);
+      animation:aboutTileFloat 7s ease-in-out infinite alternate;
+    }
+    #about::after {
+      width:72px;height:72px;right:calc(7% + 105px);top:calc(19% + 105px);
+      border:1px solid rgba(117,216,255,.35);border-radius:12px;
+      background:linear-gradient(135deg,#75D8FF,#287BFF 55%,#10234a);
+      box-shadow:0 18px 35px rgba(0,0,0,.4);
+      transform:perspective(500px) rotateY(25deg) rotateZ(-18deg);
+      animation:accentBob 5s ease-in-out infinite alternate;
+    }
+
+    /* Experience — layered timeline slabs, not a repeated poster. */
+    #experience::before {
+      right:6%;top:22%;width:clamp(130px,17vw,205px);height:105px;
+      border:1px solid rgba(117,216,255,.34);border-radius:9px;
+      background:repeating-linear-gradient(180deg,transparent 0 19px,rgba(117,216,255,.2) 20px 21px),linear-gradient(135deg,rgba(18,71,184,.4),rgba(4,8,15,.94));
+      box-shadow:12px 12px 0 -4px rgba(40,123,255,.2),24px 24px 0 -8px rgba(117,216,255,.1),0 22px 45px rgba(0,0,0,.4);
+      transform:perspective(700px) rotateY(-28deg) rotateX(13deg) rotateZ(-9deg);
+      animation:timelineSlabFloat 8s ease-in-out infinite alternate;
+    }
+    #experience::after {
+      right:calc(6% + 24px);top:calc(22% + 29px);width:42px;height:42px;
+      border-radius:50%;border:7px solid rgba(117,216,255,.65);
+      box-shadow:0 0 25px rgba(40,123,255,.45),inset 0 0 14px rgba(40,123,255,.35);
+      animation:accentBob 4.5s ease-in-out infinite alternate;
+    }
+
+    /* Work — overlapping portfolio print sheets. */
+    #work::before {
+      right:7%;top:17%;width:clamp(100px,13vw,155px);height:clamp(130px,17vw,195px);
+      border:1px solid rgba(255,255,255,.25);border-radius:7px;
+      background:linear-gradient(145deg,transparent 42%,rgba(117,216,255,.7) 43% 46%,transparent 47%),radial-gradient(ellipse at 70% 30%,#287BFF,transparent 48%),linear-gradient(145deg,#142e50,#05080f 75%);
+      box-shadow:13px 12px 0 -4px rgba(40,123,255,.35),26px 24px 0 -8px rgba(117,216,255,.16),0 25px 50px rgba(0,0,0,.5);
+      transform:perspective(700px) rotateY(-22deg) rotateZ(12deg);
+      animation:printFloat 7s ease-in-out infinite alternate;
+    }
+    #work::after {
+      right:calc(7% + 90px);top:calc(17% + 65px);width:60px;height:60px;
+      border:1px solid rgba(117,216,255,.5);border-radius:8px;
+      background:linear-gradient(135deg,#75D8FF 0 25%,#287BFF 25% 60%,#10234a 60%);
+      box-shadow:0 14px 30px rgba(0,0,0,.45);
+      transform:rotateY(28deg) rotateZ(-16deg);
+      animation:accentBob 5.5s ease-in-out infinite alternate-reverse;
+    }
+
+    /* Services — a floating extruded prism. */
+    #services::before {
+      right:7%;top:22%;width:clamp(90px,11vw,132px);height:clamp(90px,11vw,132px);
+      border:1px solid rgba(117,216,255,.65);border-radius:14px;
+      background:linear-gradient(135deg,rgba(117,216,255,.78),rgba(40,123,255,.55) 45%,rgba(8,18,36,.92) 75%);
+      box-shadow:16px 16px 0 -5px rgba(18,71,184,.35),0 25px 55px rgba(0,0,0,.5),inset -15px -15px 24px rgba(0,0,0,.35);
+      transform:perspective(600px) rotateX(58deg) rotateZ(42deg);
+      animation:prismTurn 12s linear infinite;
+    }
+    #services::after {
+      right:calc(7% + 118px);top:calc(22% + 70px);width:40px;height:40px;
+      border:1px solid rgba(117,216,255,.55);border-radius:50%;
+      background:radial-gradient(circle at 30% 25%,#fff,rgba(117,216,255,.9) 18%,#287BFF 62%,#10234a);
+      box-shadow:0 0 28px rgba(40,123,255,.45);
+      animation:accentBob 5s ease-in-out infinite alternate;
+    }
+
+    /* Resume — a floating document with a folded corner and text lines. */
+    #resume::before {
+      right:7%;top:18%;width:clamp(105px,13vw,150px);height:clamp(140px,17vw,185px);
+      border:1px solid rgba(117,216,255,.38);border-radius:7px;
+      background:linear-gradient(135deg,transparent 0 17%,rgba(117,216,255,.2) 17.5% 18%,transparent 18.5%),repeating-linear-gradient(180deg,transparent 0 17px,rgba(202,226,255,.28) 18px 19px),linear-gradient(145deg,#142b49,#05080f 82%);
+      box-shadow:14px 15px 0 -5px rgba(40,123,255,.24),0 24px 48px rgba(0,0,0,.5);
+      transform:perspective(700px) rotateY(-24deg) rotateX(8deg) rotateZ(8deg);
+      animation:documentFloat 7s ease-in-out infinite alternate;
+    }
+    #resume::after {
+      right:calc(7% + 18px);top:calc(18% + 18px);width:29px;height:29px;
+      border-top:2px solid #75D8FF;border-right:2px solid #75D8FF;
+      background:linear-gradient(135deg,rgba(117,216,255,.25),transparent 70%);
+      transform:rotate(0deg) skew(-8deg,-8deg);
+    }
+
+    /* Skills — a compact 3D software-key stack. */
+    #skills::before {
+      right:7%;top:22%;width:clamp(130px,16vw,185px);height:76px;
+      border:1px solid rgba(117,216,255,.4);border-radius:10px;
+      background:repeating-linear-gradient(90deg,rgba(117,216,255,.65) 0 2px,transparent 2px 31px),linear-gradient(145deg,rgba(18,71,184,.45),rgba(4,8,15,.96));
+      box-shadow:0 12px 0 -4px rgba(40,123,255,.28),0 24px 0 -8px rgba(117,216,255,.13),0 28px 45px rgba(0,0,0,.45);
+      transform:perspective(600px) rotateX(48deg) rotateZ(-14deg);
+      animation:keyStackFloat 6s ease-in-out infinite alternate;
+    }
+    #skills::after {
+      right:calc(7% + 42px);top:calc(22% - 25px);width:46px;height:46px;
+      border:1px solid rgba(255,255,255,.3);border-radius:9px;
+      background:linear-gradient(145deg,#75D8FF,#287BFF 58%,#10234a);
+      box-shadow:0 15px 30px rgba(0,0,0,.45);
+      transform:rotateY(-28deg) rotateZ(18deg);
+      animation:accentBob 5s ease-in-out infinite alternate-reverse;
+    }
+
+    /* Contact — dimensional envelope mark. */
+    #contact::before {
+      right:7%;top:22%;width:clamp(120px,15vw,175px);height:clamp(82px,10vw,115px);
+      border:1px solid rgba(117,216,255,.5);border-radius:12px;
+      background:linear-gradient(145deg,rgba(40,123,255,.42),rgba(5,10,18,.96));
+      box-shadow:0 22px 48px rgba(0,0,0,.5),inset 0 1px rgba(255,255,255,.12);
+      transform:perspective(650px) rotateY(-22deg) rotateZ(-9deg);
+      animation:envelopeFloat 6s ease-in-out infinite alternate;
+    }
+    #contact::after {
+      right:calc(7% + 1px);top:calc(22% + 2px);width:clamp(118px,14.8vw,172px);height:clamp(80px,9.8vw,112px);
+      border-bottom:1px solid rgba(117,216,255,.65);border-radius:0 0 11px 11px;
+      background:linear-gradient(145deg,transparent 48%,rgba(117,216,255,.62) 49% 50%,transparent 51%),linear-gradient(35deg,transparent 48%,rgba(117,216,255,.42) 49% 50%,transparent 51%);
+      transform:perspective(650px) rotateY(-22deg) rotateZ(-9deg);
+      animation:envelopeFloat 6s ease-in-out -1.5s infinite alternate-reverse;
+    }
+
+    @keyframes aboutTileFloat { from { translate:0 7px; rotate:0deg; } to { translate:0 -10px; rotate:2deg; } }
+    @keyframes accentBob { from { translate:0 8px; } to { translate:0 -9px; } }
+    @keyframes timelineSlabFloat { from { translate:0 8px; rotate:0deg; } to { translate:0 -8px; rotate:-2deg; } }
+    @keyframes printFloat { from { translate:0 8px; rotate:0deg; } to { translate:0 -9px; rotate:-2deg; } }
+    @keyframes prismTurn { from { transform:perspective(600px) rotateX(58deg) rotateZ(0deg); } to { transform:perspective(600px) rotateX(58deg) rotateZ(360deg); } }
+    @keyframes documentFloat { from { translate:0 8px; rotate:0deg; } to { translate:0 -9px; rotate:-2deg; } }
+    @keyframes keyStackFloat { from { translate:0 7px; rotate:0deg; } to { translate:0 -8px; rotate:2deg; } }
+    @keyframes envelopeFloat { from { translate:0 7px; } to { translate:0 -8px; } }
+
+    @media(max-width:900px) {
+      #about::before,#experience::before,#work::before,#services::before,#resume::before,#skills::before,#contact::before { opacity:.35; right:3%; }
+      #about::after,#experience::after,#work::after,#services::after,#resume::after,#skills::after,#contact::after { opacity:.3; right:calc(3% + 24px); }
+    }
+    @media(max-width:680px) {
+      #about::before,#experience::before,#work::before,#services::before,#resume::before,#skills::before,#contact::before { opacity:.16; right:2%; transform:scale(.78); }
+      #about::after,#experience::after,#work::after,#services::after,#resume::after,#skills::after,#contact::after { opacity:.14; right:calc(2% + 18px); transform:scale(.78); }
+      #contact::before,#contact::after { top:12%; }
+    }
+    @media(prefers-reduced-motion:reduce) {
+      #about::before,#about::after,#experience::before,#experience::after,#work::before,#work::after,
+      #services::before,#services::after,#resume::before,#resume::after,#skills::before,#skills::after,
+      #contact::before,#contact::after { animation:none !important; }
     }
 
   </style>
