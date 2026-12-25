@@ -319,7 +319,58 @@
     .collection-project span { color:var(--muted); font-size:11px; margin-top:5px; }
     .collection-project { min-height:0; padding:0; overflow:hidden; justify-content:flex-start; border:1px solid rgba(255,255,255,.1); border-style:solid; background:#0D121C; cursor:zoom-in; }
     .collection-project .project-caption { display:flex; flex-direction:column; gap:4px; padding:15px 17px 17px; }
+
     .collection-project .project-caption strong { margin:0; font-size:15px; }
+
+    /* Each collection has its own work-related 3D identity. */
+    .collection-intro-layout { display:grid; grid-template-columns:minmax(0,1fr) minmax(280px,.82fr); align-items:center; gap:28px; min-height:320px; margin:4px 0 36px; }
+    .collection-heading { position:relative; z-index:2; }
+    .collection-detail h2 { max-width:650px; }
+    .collection-3d-stage { height:310px; min-width:0; position:relative; perspective:1000px; isolation:isolate; }
+    .collection-3d-stage::before { content:""; position:absolute; inset:18% 8%; background:radial-gradient(ellipse,rgba(40,123,255,.18),transparent 68%); filter:blur(28px); }
+    .stage-label { position:absolute; left:5%; bottom:4%; color:rgba(178,214,255,.58); font-size:8px; font-weight:700; letter-spacing:.22em; }
+    .stage-panel { position:absolute; border:1px solid rgba(173,216,255,.28); background:linear-gradient(145deg,rgba(20,48,83,.96),rgba(4,9,18,.98)); box-shadow:0 24px 55px rgba(0,0,0,.55),inset 0 1px rgba(255,255,255,.12); border-radius:8px; }
+    .stage-design .stage-sheet { width:48%; height:72%; left:26%; top:9%; transform:rotateY(-22deg) rotateZ(7deg); animation:stageSheetFloat 7s ease-in-out infinite alternate; }
+    .stage-design .stage-sheet::before { content:"MAKE\A IT\A MATTER."; white-space:pre; position:absolute; top:16%; left:12%; color:#f3f8ff; font:800 clamp(22px,3vw,36px)/.88 'Manrope',sans-serif; letter-spacing:-.08em; }
+    .stage-design .stage-sheet::after { content:"VISUAL IDENTITY / 026"; position:absolute; bottom:9%; left:12%; color:#75D8FF; font-size:7px; letter-spacing:.18em; }
+    .stage-design .stage-tile { width:27%; aspect-ratio:1; right:4%; top:19%; border-radius:7px; background:linear-gradient(145deg,#75D8FF,#287BFF 55%,#102d62); transform:rotateY(-28deg) rotateZ(16deg); box-shadow:0 18px 35px rgba(0,0,0,.45); animation:tileBob 5s ease-in-out infinite alternate; }
+    .stage-design .stage-type { position:absolute; left:3%; bottom:16%; color:#eaf5ff; font:800 58px/.8 'Manrope',sans-serif; letter-spacing:-.12em; text-shadow:0 12px 25px rgba(40,123,255,.3); transform:rotateY(20deg) rotateZ(-9deg); animation:tileBob 6s ease-in-out infinite alternate-reverse; }
+    .stage-motion .motion-ribbon { position:absolute; width:76%; height:42%; left:12%; top:25%; border:12px solid transparent; border-top-color:#287BFF; border-bottom-color:#75D8FF; border-radius:50%; transform:rotate(-23deg) rotateX(58deg); filter:drop-shadow(0 12px 18px rgba(40,123,255,.35)); animation:ribbonDrift 8s ease-in-out infinite alternate; }
+    .stage-motion .motion-type { position:absolute; top:20%; left:16%; color:#f4f8ff; font:800 clamp(36px,5vw,62px)/.85 'Manrope',sans-serif; letter-spacing:-.1em; text-shadow:0 16px 30px rgba(40,123,255,.32); transform:rotateY(-20deg) rotateZ(-8deg); animation:tileBob 5.5s ease-in-out infinite alternate; }
+    .stage-motion .motion-cube { position:absolute; width:70px; height:70px; right:12%; bottom:13%; border:1px solid rgba(117,216,255,.75); background:linear-gradient(135deg,rgba(40,123,255,.55),rgba(5,10,20,.85)); box-shadow:12px 12px 0 -4px rgba(117,216,255,.22),0 18px 35px rgba(0,0,0,.45); transform:rotateX(55deg) rotateZ(35deg); animation:cubeTurn 9s linear infinite; }
+    .stage-video .film-strip { position:absolute; width:82%; height:52%; left:8%; top:22%; padding:13px 10px; border:1px solid rgba(117,216,255,.45); border-radius:8px; background:linear-gradient(145deg,#102744,#050a12); box-shadow:0 25px 55px rgba(0,0,0,.55); transform:rotateY(-22deg) rotateZ(-9deg); animation:stageSheetFloat 7.5s ease-in-out infinite alternate; }
+    .stage-video .film-strip::before { content:""; position:absolute; inset:10px; background:repeating-linear-gradient(90deg,rgba(117,216,255,.75) 0 2px,transparent 2px 34px); opacity:.5; }
+    .stage-video .film-frame { position:absolute; inset:27px 22px; border:1px solid rgba(255,255,255,.25); background:linear-gradient(135deg,transparent 30%,rgba(40,123,255,.65)),linear-gradient(45deg,#101a2a,#244d79); }
+    .stage-video .play-mark { position:absolute; width:0; height:0; left:47%; top:42%; border-top:19px solid transparent; border-bottom:19px solid transparent; border-left:28px solid #fff; filter:drop-shadow(0 5px 12px rgba(0,0,0,.5)); }
+    .stage-video .timeline { position:absolute; left:18%; bottom:10%; width:67%; height:8px; border-radius:8px; background:linear-gradient(90deg,#287BFF 0 38%,#75D8FF 38% 62%,rgba(255,255,255,.18) 62%); box-shadow:0 0 18px rgba(40,123,255,.35); transform:rotate(-9deg); animation:timelinePulse 4s ease-in-out infinite alternate; }
+    .stage-3d .floor-grid { position:absolute; left:5%; right:2%; bottom:5%; height:44%; background-image:linear-gradient(rgba(117,216,255,.3) 1px,transparent 1px),linear-gradient(90deg,rgba(117,216,255,.3) 1px,transparent 1px); background-size:22px 22px; transform:perspective(350px) rotateX(62deg) rotateZ(-8deg); mask-image:linear-gradient(to top,#000,transparent 92%); }
+    .stage-3d .wire-cube { position:absolute; width:118px; height:118px; left:34%; top:20%; border:2px solid #75D8FF; background:linear-gradient(135deg,rgba(40,123,255,.28),rgba(4,9,18,.3)); box-shadow:inset 0 0 35px rgba(40,123,255,.2),0 0 35px rgba(40,123,255,.2); transform:rotateX(58deg) rotateZ(42deg); animation:cubeTurn 14s linear infinite; }
+    .stage-3d .wire-cube::before,.stage-3d .wire-cube::after { content:""; position:absolute; inset:0; border:1px solid rgba(117,216,255,.65); transform:translate(19px,-19px); }
+    .stage-3d .wire-cube::after { transform:translate(-19px,19px); }
+    .stage-3d .render-chip { position:absolute; right:8%; top:12%; width:58px; height:58px; border-radius:12px; border:1px solid rgba(255,255,255,.3); background:linear-gradient(145deg,#75D8FF,#287BFF 55%,#10234a); box-shadow:0 18px 35px rgba(0,0,0,.45); transform:rotateY(-28deg) rotateZ(18deg); animation:tileBob 5s ease-in-out infinite alternate; }
+    @keyframes stageSheetFloat { from { translate:0 7px; rotate:0deg; } to { translate:0 -9px; rotate:1.5deg; } }
+    @keyframes tileBob { from { translate:0 8px; } to { translate:0 -10px; } }
+    @keyframes ribbonDrift { from { transform:rotate(-28deg) rotateX(58deg) translateY(8px); } to { transform:rotate(-17deg) rotateX(58deg) translateY(-8px); } }
+    @keyframes cubeTurn { from { transform:rotateX(58deg) rotateZ(0deg); } to { transform:rotateX(58deg) rotateZ(360deg); } }
+    @keyframes timelinePulse { from { opacity:.55; transform:rotate(-9deg) scaleX(.88); } to { opacity:1; transform:rotate(-9deg) scaleX(1.04); } }
+    .collection-project.placeholder-project { position:relative; min-height:225px; padding:22px; justify-content:flex-end; isolation:isolate; background:linear-gradient(145deg,rgba(13,32,57,.88),rgba(4,7,13,.98)); }
+    .collection-project.placeholder-project::before { content:""; position:absolute; z-index:-1; inset:0; opacity:.75; background:radial-gradient(ellipse at 80% 15%,rgba(40,123,255,.25),transparent 50%); }
+    .collection-project.placeholder-project:nth-child(3n+1) { animation:placeholderHover 6s ease-in-out infinite alternate; }
+    .collection-project.placeholder-project:nth-child(3n+2) { animation:placeholderHover 7s ease-in-out -2s infinite alternate-reverse; }
+    .collection-project.placeholder-project:nth-child(3n) { animation:placeholderHover 8s ease-in-out -4s infinite alternate; }
+    @keyframes placeholderHover { from { translate:0 3px; } to { translate:0 -7px; } }
+    @media(max-width:900px) { .collection-intro-layout { grid-template-columns:minmax(0,1fr) minmax(220px,.75fr); gap:8px; } .collection-3d-stage { height:260px; } }
+    @media(max-width:680px) {
+      .collection-intro-layout { grid-template-columns:1fr; gap:0; min-height:0; margin-bottom:24px; }
+      .collection-3d-stage { height:205px; width:min(100%,340px); margin:-2px auto 8px; }
+      .stage-design .stage-sheet { width:42%; height:78%; left:29%; }
+      .stage-design .stage-type { font-size:46px; }
+      .stage-3d .wire-cube { width:92px; height:92px; }
+      .collection-project.placeholder-project { min-height:175px; }
+    }
+    @media(prefers-reduced-motion:reduce) {
+      .collection-3d-stage *, .collection-project.placeholder-project { animation:none !important; }
+    }
     .software-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:17px; }
     .software-card { min-height:180px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px; border:1px solid rgba(40,123,255,.32); border-radius:15px; background:linear-gradient(145deg,rgba(10,25,43,.82),rgba(13,13,18,.96)); transition:transform .25s,border-color .25s; position:relative; overflow:hidden; }
     .software-card:hover { transform:translateY(-5px); border-color:#287BFF; }
@@ -1117,9 +1168,14 @@
   <section class="collection-detail" id="collectionDetail" aria-live="polite">
     <div class="container">
       <a href="#work" class="collection-back" id="collectionBack">← Back to all collections</a>
-      <span class="eyebrow">Project collection</span>
-      <h2 id="collectionTitle">Graphic Design</h2>
-      <p class="collection-detail-intro" id="collectionIntro"></p>
+      <div class="collection-intro-layout">
+        <div class="collection-heading">
+          <span class="eyebrow">Project collection</span>
+          <h2 id="collectionTitle">Graphic Design</h2>
+          <p class="collection-detail-intro" id="collectionIntro"></p>
+        </div>
+        <div class="collection-3d-stage" id="collectionStage" aria-hidden="true"></div>
+      </div>
       <div class="collection-projects" id="collectionProjects"></div>
     </div>
   </section>
@@ -1217,18 +1273,28 @@
     const collectionDetail = document.getElementById('collectionDetail');
     const collectionTitle = document.getElementById('collectionTitle');
     const collectionIntro = document.getElementById('collectionIntro');
+    const collectionStage = document.getElementById('collectionStage');
     const collectionProjects = document.getElementById('collectionProjects');
+    const collectionStageMarkup = {
+      "graphic-design": '<div class="stage-design"><div class="stage-panel stage-sheet"></div><div class="stage-tile"></div><div class="stage-type">Aa</div></div><span class="stage-label">LAYOUT / TYPE / COLOUR</span>',
+      "motion-graphics": '<div class="stage-motion"><div class="motion-ribbon"></div><div class="motion-type">MOVE.</div><div class="motion-cube"></div></div><span class="stage-label">TIME / MOVEMENT / RHYTHM</span>',
+      "video-editing": '<div class="stage-video"><div class="film-strip"><div class="film-frame"></div><div class="play-mark"></div></div><div class="timeline"></div></div><span class="stage-label">CUT / FRAME / STORY</span>',
+      "3d": '<div class="stage-3d"><div class="floor-grid"></div><div class="wire-cube"></div><div class="render-chip"></div></div><span class="stage-label">MODEL / LIGHT / RENDER</span>'
+    };
     let collectionTransitionTimer;
     function showCollection(key, updateUrl = true) {
       const data = collectionData[key];
       if (!data) return;
       clearTimeout(collectionTransitionTimer);
       collectionTitle.textContent = data.title;
-      collectionIntro.textContent = data.intro + ' Project previews are ready to be replaced with your actual work.';
+      collectionIntro.textContent = data.intro + (key === 'graphic-design' ? '' : ' New project previews can be added here as your work develops.');
+      collectionStage.className = 'collection-3d-stage stage-' + (key === '3d' ? '3d' : key);
+      collectionStage.innerHTML = collectionStageMarkup[key] || collectionStageMarkup['graphic-design'];
       collectionProjects.replaceChildren();
       data.projects.forEach((project, index) => {
         const card = document.createElement('article');
-        card.className = 'collection-project';
+        card.className = 'collection-project' + (typeof project === 'string' ? ' placeholder-project' : '');
+        card.style.setProperty('--card-index', index);
         const number = document.createElement('small');
         number.textContent = 'PROJECT ' + String(index + 1).padStart(2, '0');
         const caption = document.createElement('div');
