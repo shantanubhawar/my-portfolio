@@ -317,6 +317,9 @@
     .collection-project small { color:#bd96ff; font-size:9px; letter-spacing:.16em; }
     .collection-project strong { font:700 17px 'Manrope',sans-serif; margin-top:7px; }
     .collection-project span { color:var(--muted); font-size:11px; margin-top:5px; }
+    .collection-project { min-height:0; padding:0; overflow:hidden; justify-content:flex-start; border:1px solid rgba(255,255,255,.1); border-style:solid; background:#101018; cursor:zoom-in; }
+    .collection-project .project-caption { display:flex; flex-direction:column; gap:4px; padding:15px 17px 17px; }
+    .collection-project .project-caption strong { margin:0; font-size:15px; }
     .software-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:17px; }
     .software-card { min-height:180px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px; border:1px solid rgba(163,107,255,.32); border-radius:15px; background:linear-gradient(145deg,rgba(30,23,43,.82),rgba(13,13,18,.96)); transition:transform .25s,border-color .25s; position:relative; overflow:hidden; }
     .software-card:hover { transform:translateY(-5px); border-color:#a96aff; }
