@@ -1301,6 +1301,33 @@
       .about-visual,.hero-design-stage,.collection-stack,.collection-3d-stage { translate:none; }
     }
 
+  
+    /* Responsive fixes: tablet navigation and mobile overlays */
+    @media (max-width:900px) {
+      .nav { height:70px; }
+      .menu-toggle { display:block; }
+      .nav-links {
+        display:none; position:absolute; top:70px; left:24px; right:24px;
+        max-height:calc(100svh - 90px); overflow-y:auto;
+        padding:12px; border:1px solid var(--line); border-radius:14px;
+        background:rgba(9,14,23,.97); backdrop-filter:blur(16px);
+        flex-direction:column; align-items:stretch; gap:0;
+      }
+      .nav-links.open { display:flex; }
+      .nav-links a { display:block; padding:12px 10px; font-size:13px; }
+      .nav-links .nav-contact { border:0; padding:12px 10px; }
+    }
+    @media (max-width:680px) {
+      /* Avoid fixed-background repaint issues on mobile browsers. */
+      body { background-attachment:scroll; }
+      .hero h1 { overflow-wrap:normal; word-break:normal; }
+      .project-preview { padding:56px 14px 20px; }
+      .project-preview img { max-width:100%; max-height:calc(100svh - 90px); }
+      .project-preview-close { top:12px; right:12px; width:40px; height:40px; }
+      .nav { height:66px; }
+      .nav-links { top:66px; left:18px; right:18px; }
+    }
+
   </style>
 </head>
 <body>
@@ -1510,12 +1537,19 @@
       menuToggle.setAttribute('aria-label', isOpen ? 'Close navigation' : 'Open navigation');
       menuToggle.textContent = isOpen ? '×' : '☰';
     });
-    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+    const closeMobileMenu = () => {
       navLinks.classList.remove('open');
       menuToggle.setAttribute('aria-expanded', 'false');
       menuToggle.setAttribute('aria-label', 'Open navigation');
       menuToggle.textContent = '☰';
-    }));
+    };
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMobileMenu));
+    document.addEventListener('click', event => {
+      if (!navLinks.contains(event.target) && !menuToggle.contains(event.target)) closeMobileMenu();
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') closeMobileMenu();
+    });
 
     // Header treatment on scroll
     const header = document.querySelector('.site-header');
