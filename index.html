@@ -1208,7 +1208,7 @@
 
     /* Left-side evolving 3D art rail */
     .art-rail {
-      position:fixed; z-index:30; left:25px; top:50%; width:150px;
+      position:fixed; z-index:30; left:max(24px,calc((100vw - 1160px)/2 - 170px)); top:50%; width:150px;
       transform:translateY(-50%); display:flex; flex-direction:column; align-items:center;
       gap:17px; pointer-events:none; opacity:.94;
     }
