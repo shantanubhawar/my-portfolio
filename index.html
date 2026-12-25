@@ -1427,6 +1427,12 @@
       .service-card::after { transition:none; }
     }
 
+      .collection-empty { grid-column:1/-1; min-height:230px; display:flex; flex-direction:column; align-items:flex-start; justify-content:center; padding:38px; border:1px solid rgba(255,255,255,.09); border-radius:15px; background:linear-gradient(120deg,rgba(14,25,42,.62),rgba(8,12,19,.88)); }
+    .collection-empty span { color:#75D8FF; font:700 9px 'DM Sans',sans-serif; letter-spacing:.2em; }
+    .collection-empty strong { margin-top:15px; font:700 clamp(23px,3vw,34px)/1.1 'Manrope',sans-serif; letter-spacing:-.05em; }
+    .collection-empty p { max-width:420px; margin:10px 0 0; color:var(--muted); font-size:12px; line-height:1.8; }
+    @media(max-width:680px) { .collection-empty { min-height:185px; padding:24px; } }
+
   </style>
 </head>
 <body>
@@ -1781,9 +1787,9 @@
     ];
     const collectionData = {
       "graphic-design": { title:"Graphic Design", intro:"Social media design, brand identity, product promotions and real estate creatives.", projects:graphicDesignProjects },
-      "motion-graphics": { title:"Motion Graphics", intro:"Motion design, animated typography and logo animation projects.", projects:["Motion Graphics Project 01","Motion Graphics Project 02","Logo Animation 01","Logo Animation 02","Typography Animation","Motion Study"] },
-      "video-editing": { title:"Video Editing", intro:"Edited video projects, pacing, transitions and color work.", projects:["Video Edit 01","Video Edit 02","Short-form Video 01","Short-form Video 02","Editing Breakdown","Color Grading"] },
-      "3d": { title:"3D Projects", intro:"Self-directed Blender projects, 3D scenes, modeling and visual experiments.", projects:["Blender Project 01","Blender Project 02","3D Environment 01","3D Environment 02","Model / Material Study","Final Render"] }
+      "motion-graphics": { title:"Motion Graphics", intro:"Motion design, animated typography and logo animation projects.", projects:[] },
+      "video-editing": { title:"Video Editing", intro:"Edited video projects, pacing, transitions and color work.", projects:[] },
+      "3d": { title:"3D Projects", intro:"Self-directed Blender projects, 3D scenes, modeling and visual experiments.", projects:[] }
     };
     const mainSections = [...document.querySelectorAll('main > section')];
     const collectionDetail = document.getElementById('collectionDetail');
@@ -1803,10 +1809,16 @@
       if (!data) return;
       clearTimeout(collectionTransitionTimer);
       collectionTitle.textContent = data.title;
-      collectionIntro.textContent = data.intro + (key === 'graphic-design' ? '' : ' New project previews can be added here as your work develops.');
+      collectionIntro.textContent = data.intro;
       collectionStage.className = 'collection-3d-stage stage-' + (key === '3d' ? '3d' : key);
       collectionStage.innerHTML = collectionStageMarkup[key] || collectionStageMarkup['graphic-design'];
       collectionProjects.replaceChildren();
+      if (!data.projects.length) {
+        const empty = document.createElement('div');
+        empty.className = 'collection-empty';
+        empty.innerHTML = '<span>IN DEVELOPMENT</span><strong>Selected work coming soon.</strong><p>This collection will be updated when finished projects are ready to showcase.</p>';
+        collectionProjects.append(empty);
+      }
       data.projects.forEach((project, index) => {
         const card = document.createElement('article');
         card.className = 'collection-project' + (typeof project === 'string' ? ' placeholder-project' : '');
