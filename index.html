@@ -276,6 +276,13 @@
     .collection-card:hover .collection-cover.left { transform:translate(-94px,19px) rotate(-17deg); }
     .collection-card:hover .collection-cover.middle { transform:translateY(-13px) scale(1.09); }
     .collection-card:hover .collection-cover.right { transform:translate(94px,19px) rotate(17deg); }
+    .collection-cover img { width:100%; height:100%; display:block; object-fit:cover; }
+    .collection-project { min-height:0; padding:0; overflow:hidden; justify-content:flex-start; border:1px solid rgba(255,255,255,.1); border-style:solid; background:#101018; cursor:zoom-in; }
+    .collection-project img { width:100%; aspect-ratio:4/5; display:block; object-fit:cover; transition:transform .45s ease; }
+    .collection-project:hover img { transform:scale(1.035); }
+    .collection-project .project-caption { display:flex; flex-direction:column; gap:4px; padding:15px 17px 17px; }
+    .collection-project small { color:#bd96ff; font-size:9px; letter-spacing:.16em; }
+    .collection-project strong { font:700 15px 'Manrope',sans-serif; margin:0; }
     .collection-art { width:100%; height:100%; display:flex; align-items:flex-end; padding:13px; font:800 13px 'Manrope',sans-serif; letter-spacing:.12em; color:white; text-shadow:0 2px 10px #000; }    .collection-art.art-one { background:radial-gradient(circle at 72% 22%,rgba(238,191,255,.9),transparent 17%),linear-gradient(145deg,#442269,#14101f 58%,#9a5cda); }
     .collection-art.art-two { background:radial-gradient(circle at 25% 26%,rgba(156,139,255,.9),transparent 19%),linear-gradient(155deg,#1b2444,#593b91 58%,#090911); }
     .collection-art.art-three { background:radial-gradient(circle at 70% 25%,rgba(255,176,220,.85),transparent 17%),linear-gradient(145deg,#421c52,#15101e 58%,#9251b8); }
@@ -296,6 +303,12 @@
     .collection-project { transition:transform .35s ease,border-color .35s ease,background .35s ease; }
     .collection-project:hover { transform:translateY(-5px); border-color:rgba(163,107,255,.7); }
     @media (prefers-reduced-motion: reduce) { .collection-detail, main > section { transition:none !important; } }
+    .project-preview { position:fixed; inset:0; z-index:120; display:flex; align-items:center; justify-content:center; padding:28px; background:rgba(4,4,9,.92); backdrop-filter:blur(14px); opacity:0; visibility:hidden; transition:opacity .25s ease,visibility .25s ease; }
+    .project-preview.open { opacity:1; visibility:visible; }
+    .project-preview img { display:block; max-width:min(92vw,1050px); max-height:86vh; width:auto; height:auto; object-fit:contain; border-radius:10px; box-shadow:0 25px 90px rgba(0,0,0,.55); transform:scale(.97); transition:transform .3s ease; }
+    .project-preview.open img { transform:scale(1); }
+    .project-preview-close { position:absolute; top:22px; right:26px; width:44px; height:44px; border:1px solid rgba(255,255,255,.25); border-radius:50%; background:rgba(255,255,255,.08); color:white; font-size:29px; line-height:1; cursor:pointer; }
+    body.preview-open { overflow:hidden; }
     .collection-back { display:inline-flex; margin-bottom:28px; color:#c2a3ff; font-size:12px; font-weight:700; }
     .collection-detail h2 { font:700 clamp(35px,5vw,55px)/1.08 'Manrope',sans-serif; letter-spacing:-.055em; margin:15px 0; }
     .collection-detail-intro { color:var(--muted); max-width:650px; margin:0 0 32px; font-size:14px; }
@@ -698,9 +711,9 @@
         <div class="collection-grid">
           <article class="collection-card reveal" tabindex="0" role="button" data-collection="graphic-design" aria-label="Open Graphic Design collection">
             <div class="collection-stack">
-              <div class="collection-cover left"><div class="collection-art art-one">SOCIAL</div></div>
-              <div class="collection-cover middle"><div class="collection-art art-two">VISUAL</div></div>
-              <div class="collection-cover right"><div class="collection-art art-three">BRAND</div></div>
+              <div class="collection-cover left"><img src="images/product%20promotional%201.png" alt="Product promotional design preview"></div>
+              <div class="collection-cover middle"><img src="images/Brand%20Identity%201.png" alt="Brand identity design preview"></div>
+              <div class="collection-cover right"><img src="images/real%20estate%201.png" alt="Real estate design preview"></div>
             </div>
             <h3>Graphic Design</h3><p>Social media designs, visual communication and digital creatives.</p><div class="collection-open"><span>EXPLORE COLLECTION</span><b>↗</b></div>
           </article>
@@ -852,9 +865,46 @@
     }));
 
 
+    // Full-size preview for Graphic Design projects.
+    const projectPreview = document.createElement('div');
+    projectPreview.className = 'project-preview';
+    projectPreview.setAttribute('role', 'dialog');
+    projectPreview.setAttribute('aria-modal', 'true');
+    projectPreview.setAttribute('aria-label', 'Project image preview');
+    projectPreview.innerHTML = '<button class="project-preview-close" type="button" aria-label="Close preview">×</button><img alt="">';
+    document.body.append(projectPreview);
+    const previewImage = projectPreview.querySelector('img');
+    function openProjectPreview(src, alt) {
+      previewImage.src = src;
+      previewImage.alt = alt;
+      projectPreview.classList.add('open');
+      document.body.classList.add('preview-open');
+      projectPreview.querySelector('button').focus();
+    }
+    function closeProjectPreview() {
+      projectPreview.classList.remove('open');
+      document.body.classList.remove('preview-open');
+      previewImage.removeAttribute('src');
+    }
+    projectPreview.addEventListener('click', event => {
+      if (event.target === projectPreview || event.target.closest('.project-preview-close')) closeProjectPreview();
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && projectPreview.classList.contains('open')) closeProjectPreview();
+    });
+
     // Collection pages: each collection gets its own shareable URL state.
+    const graphicDesignProjects = [
+      { name:"Brand Identity 1", image:"images/Brand%20Identity%201.png", alt:"Brand identity design project 1" },
+      { name:"Brand Identity 2", image:"images/BRand%20Identity%202.png", alt:"Brand identity design project 2" },
+      { name:"Product Promotional 1", image:"images/product%20promotional%201.png", alt:"Product promotional design 1" },
+      { name:"Product Promotional 2", image:"images/product%20promotional%202.png", alt:"Product promotional design 2" },
+      { name:"Product Promotional 3", image:"images/product%20promotional%203.png", alt:"Product promotional design 3" },
+      { name:"Real Estate Design 1", image:"images/real%20estaet%201.png", alt:"Real estate design project 1" },
+      { name:"Real Estate Design 2", image:"images/real%20estate%202.png", alt:"Real estate design project 2" }
+    ];
     const collectionData = {
-      "graphic-design": { title:"Graphic Design", intro:"Social media design, visual communication and digital creative projects.", projects:["Social Media Design 01","Social Media Design 02","Promotional Creative 01","Promotional Creative 02","Brand / Visual Design 01","Brand / Visual Design 02"] },
+      "graphic-design": { title:"Graphic Design", intro:"Social media design, brand identity, product promotions and real estate creatives.", projects:graphicDesignProjects },
       "motion-graphics": { title:"Motion Graphics", intro:"Motion design, animated typography and logo animation projects.", projects:["Motion Graphics Project 01","Motion Graphics Project 02","Logo Animation 01","Logo Animation 02","Typography Animation","Motion Study"] },
       "video-editing": { title:"Video Editing", intro:"Edited video projects, pacing, transitions and color work.", projects:["Video Edit 01","Video Edit 02","Short-form Video 01","Short-form Video 02","Editing Breakdown","Color Grading"] },
       "3d": { title:"3D Projects", intro:"Self-directed Blender projects, 3D scenes, modeling and visual experiments.", projects:["Blender Project 01","Blender Project 02","3D Environment 01","3D Environment 02","Model / Material Study","Final Render"] }
@@ -872,16 +922,31 @@
       collectionTitle.textContent = data.title;
       collectionIntro.textContent = data.intro + ' Project previews are ready to be replaced with your actual work.';
       collectionProjects.replaceChildren();
-      data.projects.forEach((name, index) => {
+      data.projects.forEach((project, index) => {
         const card = document.createElement('article');
         card.className = 'collection-project';
         const number = document.createElement('small');
         number.textContent = 'PROJECT ' + String(index + 1).padStart(2, '0');
+        const caption = document.createElement('div');
+        caption.className = 'project-caption';
         const title = document.createElement('strong');
-        title.textContent = name;
-        const note = document.createElement('span');
-        note.textContent = 'Project artwork and details will be added here.';
-        card.append(number, title, note);
+        if (typeof project === 'string') {
+          title.textContent = project;
+          const note = document.createElement('span');
+          note.textContent = 'Project artwork will be added here.';
+          caption.append(number, title, note);
+        } else {
+          const preview = document.createElement('img');
+          preview.src = project.image;
+          preview.alt = project.alt;
+          preview.loading = 'lazy';
+          card.addEventListener('click', () => openProjectPreview(project.image, project.alt));
+          caption.append(number, title);
+          title.textContent = project.name;
+          card.append(preview);
+        }
+        if (typeof project === 'string') title.textContent = project;
+        card.append(caption);
         collectionProjects.append(card);
       });
 
