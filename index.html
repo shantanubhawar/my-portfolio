@@ -1205,6 +1205,41 @@
     .stage-design .stage-type { text-shadow:0 12px 25px rgba(40,123,255,.3) !important; }
 
 
+
+    /* Left-side evolving 3D art rail */
+    .art-rail {
+      position:fixed; z-index:30; left:25px; top:50%; width:150px;
+      transform:translateY(-50%); display:flex; flex-direction:column; align-items:center;
+      gap:17px; pointer-events:none; opacity:.94;
+    }
+    .art-rail-stage { width:132px; height:150px; position:relative; display:grid; place-items:center;
+      perspective:700px; filter:drop-shadow(0 12px 28px rgba(40,123,255,.16)); }
+    .art-rail-object { position:relative; width:100px; height:100px; transform-style:preserve-3d;
+      animation:railFloat 5.8s ease-in-out infinite; transition:opacity .35s, transform .6s; }
+    @keyframes railFloat { 0%,100%{translate:0 0;rotate:-4deg} 50%{translate:0 -11px;rotate:5deg} }
+    .art-rail-object span { position:absolute; display:block; }
+    .art-rail-object .core { inset:17px; border-radius:50%; background:radial-gradient(circle at 30% 25%,#d9f5ff 0%,#75D8FF 13%,#287BFF 42%,#102c66 75%); box-shadow:inset -12px -14px 24px #06132d,0 0 28px #287bff66; }
+    .art-rail-object .ring { inset:5px -8px; border:2px solid #75d8ffb8; border-radius:50%; transform:rotateX(68deg) rotateZ(-25deg); box-shadow:0 0 15px #287bff55; }
+    .art-rail-object .ring.two { inset:12px -2px; transform:rotateY(67deg) rotateZ(35deg); border-color:#287bffb0; }
+    .art-rail-object .facet { width:60px;height:60px;left:20px;top:20px; background:linear-gradient(135deg,#c9f4ff,#287bff 48%,#0b1b3c); clip-path:polygon(50% 0,100% 35%,78% 100%,20% 88%,0 30%); transform:rotateX(22deg) rotateY(28deg); box-shadow:0 0 28px #287bff66; }
+    .art-rail-object .orbit { inset:8px; border:1px solid #75d8ff; border-radius:50%; transform:rotateY(65deg) rotateX(25deg); }
+    .art-rail-object .orbit.two { transform:rotateY(-65deg) rotateX(-25deg); border-color:#287bff; }
+    .art-rail-object .plate { width:76px;height:76px;left:12px;top:12px; border-radius:18px; background:linear-gradient(145deg,#a9e7ff,#287bff 42%,#0a1a3a 78%); transform:rotateX(58deg) rotateZ(35deg); box-shadow:inset -8px -10px 20px #06132d,0 0 25px #287bff55; }
+    .art-rail-object .plate.back { transform:translateZ(-16px) rotateX(58deg) rotateZ(35deg); opacity:.45; }
+    .art-rail-object .torus { inset:13px; border:12px solid transparent; border-top-color:#75d8ff; border-right-color:#287bff; border-radius:50%; transform:rotateX(66deg) rotateZ(-32deg); filter:drop-shadow(0 0 9px #287bff88); }
+    .art-rail-object .shard { width:44px;height:86px;left:28px;top:6px; background:linear-gradient(110deg,#d8f6ff,#287bff 42%,#10234b); clip-path:polygon(50% 0,100% 38%,68% 100%,0 66%); transform:rotateY(32deg) rotateZ(18deg); filter:drop-shadow(0 0 14px #287bff); }
+    .art-rail-object .shard.two { transform:translateX(24px) rotateY(-32deg) rotateZ(-18deg) scale(.62); opacity:.5; }
+    .art-rail-object .disc { width:78px;height:78px;left:11px;top:11px; border-radius:50%; background:conic-gradient(from 35deg,#75d8ff,#287bff,#10234b,#45b5e9,#75d8ff); transform:rotateX(68deg) rotateZ(-20deg); box-shadow:0 0 24px #287bff55; }
+    .art-rail-object .disc.inner { inset:34px; width:32px;height:32px; left:34px;top:34px; background:#091322; }
+    .art-rail-object .wire { inset:13px; border:1px solid #75d8ff; transform:rotateX(55deg) rotateZ(45deg); }
+    .art-rail-object .wire.two { transform:rotateY(55deg) rotateZ(-25deg); border-color:#287bff; }
+    .art-rail-caption { color:#91a9c2; font:600 9px 'DM Sans',sans-serif; letter-spacing:.19em; text-transform:uppercase; text-align:center; white-space:nowrap; }
+    .art-rail-caption strong { display:block; color:#d9efff; font:700 10px 'Manrope',sans-serif; letter-spacing:.16em; margin-bottom:5px; }
+    body.collection-mode .art-rail { opacity:0; }
+    @media(max-width:1100px) { .art-rail { left:10px; width:100px; transform:translateY(-50%) scale(.78); transform-origin:left center; } }
+    @media(max-width:900px) { .art-rail { display:none; } }
+    @media(prefers-reduced-motion:reduce) { .art-rail-object { animation:none; } }
+
     /* Editorial scroll experience */
     .scroll-progress {
       position:fixed; z-index:70; top:0; left:0; width:100%; height:2px;
@@ -1271,6 +1306,10 @@
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
   <div class="scroll-progress" aria-hidden="true"><span id="scrollProgressBar"></span></div>
+  <aside class="art-rail" aria-hidden="true">
+    <div class="art-rail-stage"><div class="art-rail-object" id="artRailObject"><span class="core"></span><span class="ring"></span><span class="ring two"></span></div></div>
+    <div class="art-rail-caption"><strong id="artRailNumber">01 / 08</strong><span id="artRailLabel">HOME / FORM</span></div>
+  </aside>
   <nav class="journey-nav" aria-label="Page sections">
     <a href="#home" data-section="home" data-label="Home" aria-label="Home"></a>
     <a href="#about" data-section="about" data-label="About" aria-label="About"></a>
@@ -1520,6 +1559,30 @@
     window.addEventListener('resize', requestScrollUpdate);
     requestScrollUpdate();
 
+    const railObject = document.getElementById('artRailObject');
+    const railNumber = document.getElementById('artRailNumber');
+    const railLabel = document.getElementById('artRailLabel');
+    const railArt = {
+      home: ['01 / 08','HOME / FORM','<span class="core"></span><span class="ring"></span><span class="ring two"></span>'],
+      about: ['02 / 08','ABOUT / IDENTITY','<span class="facet"></span><span class="orbit"></span><span class="orbit two"></span>'],
+      experience: ['03 / 08','EXPERIENCE / STRUCTURE','<span class="plate"></span><span class="plate back"></span><span class="wire"></span>'],
+      work: ['04 / 08','WORK / CREATION','<span class="torus"></span><span class="core"></span>'],
+      services: ['05 / 08','SERVICES / MOTION','<span class="shard"></span><span class="shard two"></span><span class="orbit"></span>'],
+      resume: ['06 / 08','RESUME / DETAIL','<span class="disc"></span><span class="disc inner"></span><span class="ring"></span>'],
+      skills: ['07 / 08','SKILLS / PROCESS','<span class="wire"></span><span class="wire two"></span><span class="core"></span>'],
+      contact: ['08 / 08','CONTACT / CONNECTION','<span class="facet"></span><span class="ring"></span><span class="ring two"></span>']
+    };
+    function updateRail(sectionId) {
+      const art = railArt[sectionId] || railArt.home;
+      if (railNumber.textContent === art[0]) return;
+      railNumber.textContent = art[0];
+      railLabel.textContent = art[1];
+      railObject.style.opacity = '0';
+      window.setTimeout(() => {
+        railObject.innerHTML = art[2];
+        railObject.style.opacity = '1';
+      }, 180);
+    }
     const sectionObserver = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (!entry.isIntersecting) return;
@@ -1527,6 +1590,7 @@
           if (link.dataset.section === entry.target.id) link.setAttribute('aria-current','location');
           else link.removeAttribute('aria-current');
         });
+        updateRail(entry.target.id);
       });
     }, { rootMargin:'-38% 0px -48% 0px', threshold:0 });
     journeySections.forEach(section => sectionObserver.observe(section));
