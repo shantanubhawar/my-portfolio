@@ -646,6 +646,78 @@
       .collection-cover.right { transform: translate(54px,11px) rotate(12deg); }
     }
 
+  
+    /* Global midnight-blue atmosphere */
+    body {
+      position: relative;
+      isolation: isolate;
+      background: #05080E;
+    }
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      inset: -22%;
+      pointer-events: none;
+      z-index: 0;
+      transform: translateZ(0);
+    }
+    body::before {
+      background:
+        radial-gradient(ellipse 38% 30% at 12% 18%, rgba(18,71,184,.30), transparent 72%),
+        radial-gradient(ellipse 34% 28% at 88% 34%, rgba(40,123,255,.20), transparent 72%),
+        radial-gradient(ellipse 42% 28% at 58% 88%, rgba(18,71,184,.22), transparent 74%),
+        radial-gradient(ellipse 28% 22% at 42% 52%, rgba(117,216,255,.08), transparent 76%);
+      filter: blur(72px);
+      opacity: .9;
+      animation: globalBlueDrift 28s ease-in-out infinite alternate;
+    }
+    body::after {
+      inset: -30% -18%;
+      background:
+        radial-gradient(ellipse 72% 13% at 48% 42%, transparent 46%, rgba(40,123,255,.12) 50%, transparent 58%),
+        radial-gradient(ellipse 84% 16% at 54% 58%, transparent 46%, rgba(18,71,184,.16) 50%, transparent 59%),
+        radial-gradient(ellipse 90% 18% at 42% 72%, transparent 46%, rgba(117,216,255,.08) 50%, transparent 59%);
+      filter: blur(30px);
+      opacity: .55;
+      transform: rotate(-9deg);
+      animation: globalBlueWave 34s ease-in-out infinite alternate;
+    }
+    @keyframes globalBlueDrift {
+      from { transform: translate3d(-2%, -1%, 0) scale(1); }
+      to { transform: translate3d(2%, 2%, 0) scale(1.08); }
+    }
+    @keyframes globalBlueWave {
+      from { transform: translate3d(-1%, 1%, 0) rotate(-9deg) scale(1); }
+      to { transform: translate3d(2%, -1%, 0) rotate(-5deg) scale(1.08); }
+    }
+    header, main, footer, .collection-detail {
+      position: relative;
+      z-index: 1;
+    }
+    .site-header.scrolled { background: rgba(5,8,14,.84); }
+    .experience-section { background: linear-gradient(180deg, transparent, rgba(8,20,38,.48), transparent); }
+    .skills-section { background: linear-gradient(180deg, transparent, rgba(8,20,38,.42), transparent); }
+    .about-visual {
+      background:
+        radial-gradient(ellipse at 25% 25%, rgba(18,71,184,.30), transparent 48%),
+        radial-gradient(ellipse at 78% 78%, rgba(40,123,255,.22), transparent 48%),
+        linear-gradient(145deg, #0C1727, #080D16 72%);
+    }
+    .contact-panel {
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(40,123,255,.24), transparent 58%),
+        linear-gradient(135deg, #0D1A2C, #080D16);
+    }
+    .resume-panel {
+      background:
+        radial-gradient(ellipse at 85% 50%, rgba(18,71,184,.24), transparent 48%),
+        linear-gradient(120deg, #0D1A2C, #080D16);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      body::before, body::after { animation: none !important; }
+    }
+
   </style>
 </head>
 <body>
