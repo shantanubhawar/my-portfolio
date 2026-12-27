@@ -258,6 +258,43 @@
     .core-skill { opacity: 0; transform: translateY(12px); transition: opacity .55s ease, transform .55s ease; }
     .core-skill.skill-visible { opacity: 1; transform: translateY(0); }
 
+    /* Give every main section its own visual entrance rather than a shared fade. */
+    #about .about-tags .tag { opacity: 0; transform: translateY(10px) scale(.96); transition: opacity .45s ease, transform .5s cubic-bezier(.2,.75,.2,1); }
+    #about .about-copy.visible .about-tags .tag { opacity: 1; transform: translateY(0) scale(1); }
+    #about .about-tags .tag:nth-child(2) { transition-delay: .08s; }
+    #about .about-tags .tag:nth-child(3) { transition-delay: .16s; }
+    #about .about-tags .tag:nth-child(4) { transition-delay: .24s; }
+
+    #experience .section-heading.reveal { transform: translateX(-26px); transition: opacity .7s ease, transform .75s cubic-bezier(.2,.75,.2,1); }
+    #experience .section-heading.reveal.visible { transform: translateX(0); }
+    .responsibility { opacity:  0; transform: translateX(-14px); transition: opacity .5s ease, transform .55s ease; }
+    .experience-card.visible .responsibility { opacity: 1; transform: translateX(0); }
+    .experience-card.visible .responsibility:nth-child(2) { transition-delay: .08s; }
+    .experience-card.visible .responsibility:nth-child(3) { transition-delay: .16s; }
+    .experience-card.visible .responsibility:nth-child(4) { transition-delay: .24s; }
+
+    #work .section-heading.reveal { transform: translateY(18px) scale(.985); transition: opacity .7s ease, transform .75s cubic-bezier(.2,.75,.2,1); }
+    #work .section-heading.reveal.visible { transform: translateY(0) scale(1); }
+
+    #services .section-heading.reveal, #skills .section-heading.reveal { transform: translateY(20px); transition: opacity .7s ease, transform .75s cubic-bezier(.2,.75,.2,1); }
+    #services .section-heading.reveal.visible, #skills .section-heading.reveal.visible { transform: translateY(0); }
+    #services .service-card.reveal { transform: translateY(26px) rotateY(5deg) scale(.97); }
+    #services .service-card.reveal.visible { transform: translateY(0) rotateY(0) scale(1); }
+    #resume .resume-panel.reveal { transform: translateX(-34px) scale(.985); }
+    #resume .resume-panel.reveal.visible { transform: translateX(0) scale(1); }
+    #skills .software-card.reveal { transform: translateY(20px) scale(.94); }
+    #skills .software-card.reveal.visible { transform: translateY(0) scale(1); }
+
+    /* Collection detail is a separate, dynamically generated page: animate its stage and each project too. */
+    .collection-detail.is-visible .collection-heading { animation: collectionHeadingIn .7s cubic-bezier(.2,.75,.2,1) both; }
+    .collection-detail.is-visible .collection-3d-stage { animation: collectionStageIn .85s cubic-bezier(.2,.75,.2,1) .08s both; }
+    .collection-project { opacity: 0; animation: collectionProjectIn .65s cubic-bezier(.2,.75,.2,1) forwards; animation-delay: calc(var(--card-index, 0) * 100ms + 180ms); }
+    .collection-project img { transform: scale(1.035); transition: transform .8s cubic-bezier(.2,.75,.2,1); }
+    .collection-project:hover img { transform: scale(1); }
+    @keyframes collectionHeadingIn { from { opacity: 0; transform: translateX(-24px); } to { opacity: 1; transform: translateX(0); } }
+    @keyframes collectionStageIn { from { opacity: 0; transform: translateX(28px) scale(.94) rotateY(-5deg); } to { opacity: 1; transform: translateX(0) scale(1) rotateY(0); } }
+    @keyframes collectionProjectIn { from { opacity: 0; transform: translateY(24px) scale(.975); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
     /* Contact: the panel gently scales in; contact links follow one by one. */
     .contact-panel.reveal { transform: translateY(28px) scale(.975); transition: opacity .8s ease, transform .85s cubic-bezier(.2,.75,.2,1); }
     .contact-panel.reveal.visible { transform: translateY(0) scale(1); }
